@@ -604,7 +604,13 @@ end
 -- Guides ---------------------------------------------------------------
 
 function ns.Option(guide, choice)
-	return ns.db.paths[choice] or guide.choices[choice][1]
+	-- A saved pick only counts while the guide still offers it: a sync can rename
+	-- or drop an option, and a stale one would switch every step of that choice off.
+	local options, saved = guide.choices[choice], ns.db.paths[choice]
+	for _, o in ipairs(options) do
+		if o == saved then return saved end
+	end
+	return options[1]
 end
 
 -- Does this step count on the route you picked?

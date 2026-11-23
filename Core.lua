@@ -113,6 +113,7 @@ local PROFESSIONS = {
 	[164] = { 2018, "Blacksmithing" }, [182] = { 2366, "Herbalism" },
 	[393] = { 8613, "Skinning" },     [186] = { 2575, "Mining" },
 	[185] = { 2550, "Cooking" },      [129] = { 3273, "First Aid" },
+	[356] = { 7620, "Fishing" },
 }
 ns.ENCHANTING, ns.TAILORING = 333, 197
 
@@ -229,7 +230,7 @@ local HELP = {
 	"/mb ids  - check the guide item IDs against the game",
 	"/mb mailui  - list the send-mail edit boxes (if Fill mail won't set the name)",
 	"/mb bags  - which containers count as bags and bank, and the mats found in each",
-	"/mb guide  - show or hide the leveling guide (Alchemy, Leatherworking, Tailoring, Enchanting, Blacksmithing, Mining, Cooking, First Aid)",
+	"/mb guide  - show or hide the leveling guide (Alchemy, Leatherworking, Tailoring, Enchanting, Blacksmithing, Mining, Cooking, First Aid, Fishing)",
 	"/mb guide auto  - turn the guide popping up on login on or off",
 	"/mb minimap  - hide or show the minimap button",
 	"/mb farm  - start or stop recording what you loot and what it sells for (greys at vendor price); /mb farm list for past sessions",

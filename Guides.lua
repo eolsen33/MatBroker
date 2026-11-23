@@ -1,8 +1,8 @@
 local _, ns = ...
 
 -- Leveling guides for the crafter alts, from wow-professions.com's Forever
--- guides (beta data, October 2026; re-checked against the pages 2026-11-16 —
--- they still say "untested on live"). `uses` lists everything a step consumes
+-- guides (synced to the pages' own text every Monday; last sync 2026-11-23,
+-- when none of them carried a beta/untested note any more). `uses` lists everything a step consumes
 -- in total; only the mats in `mats` are routed between alts, the vendor
 -- items (vials, thread, flux, dye) just show on the guide panel.
 -- Steps with a `choice` only count when that option is picked
@@ -22,13 +22,14 @@ local _, ns = ...
 --   https://www.wow-professions.com/forever/mining-leveling-guide
 --   https://www.wow-professions.com/forever/cooking-leveling-guide   (panel only)
 --   https://www.wow-professions.com/forever/first-aid-leveling-guide (panel only)
+--   https://www.wow-professions.com/forever/fishing-leveling-guide   (panel only)
 
 -- Herbs
 local PEACEBLOOM, SILVERLEAF, MAGEROYAL, EARTHROOT, BRIARTHORN = 2447, 765, 785, 2449, 2450
 local STRANGLEKELP, KINGSBLOOD, LIFEROOT, ARTHAS_TEARS = 3820, 3356, 3357, 8836
 local SUNGRASS, BLINDWEED, FIREFIN, PURPLE_LOTUS = 8838, 8839, 6359, 8831
 local FIRE_OIL, ELIXIR_WISDOM = 6371, 3383
-local KHADGARS_WHISKER = 3358
+local KHADGARS_WHISKER, FIREBLOOM = 3358, 4625
 local STONESCALE_EEL, STONESCALE_OIL = 13422, 13423 -- eel is fished; 1 eel makes 2 oil
 
 -- Leather
@@ -46,8 +47,8 @@ local IRONWEB_SILK = 14227
 local STRANGE_DUST, SOUL_DUST, VISION_DUST, DREAM_DUST, ILLUSION_DUST = 10940, 11083, 11137, 11176, 16204
 local LESSER_MAGIC, GREATER_ASTRAL, GREATER_MYSTIC, LESSER_NETHER, GREATER_ETERNAL = 10938, 11082, 11135, 11174, 16203
 local SMALL_BRILLIANT, LARGE_BRILLIANT = 14343, 14344
-local SHADOWGEM, IRIDESCENT_PEARL, BLACK_PEARL, GOLDEN_PEARL = 1210, 5500, 7971, 12800
-local COPPER_ROD, SILVER_ROD, GOLDEN_ROD, TRUESILVER_ROD, ARCANITE_ROD = 6217, 11128, 11144, 11145, 16206
+local SHADOWGEM, IRIDESCENT_PEARL, BLACK_PEARL, GOLDEN_PEARL = 1210, 5500, 7971, 13926
+local COPPER_ROD, SILVER_ROD, GOLDEN_ROD, TRUESILVER_ROD, ARCANITE_ROD = 6217, 6338, 11128, 11144, 16206
 local MOTE_OF_MAGIC = 247786 -- Forever-only vendor reagent
 
 -- Ore, bars and stone
@@ -58,14 +59,15 @@ local THORIUM_ORE, TRUESILVER_ORE = 10620, 7911
 local ROUGH_STONE, COARSE_STONE, HEAVY_STONE, SOLID_STONE, DENSE_STONE = 2835, 2836, 2838, 7912, 12365
 local ROUGH_GS, COARSE_GS, HEAVY_GS, SOLID_GS, DENSE_GS = 3470, 3478, 3486, 7966, 12644
 local CITRINE, STAR_RUBY, AQUAMARINE = 3864, 7910, 7909
+local HEART_OF_FIRE, RED_POWER_CRYSTAL = 7077, 11186
 
 -- Vendor items
 local EMPTY_VIAL, LEADED_VIAL, CRYSTAL_VIAL = 3371, 3372, 8925
 local SALT, COARSE_THREAD, FINE_THREAD, SILKEN_THREAD, HEAVY_SILKEN_THREAD = 4289, 2320, 2321, 4291, 8343
-local GRAY_DYE, RED_DYE, GREEN_DYE, BLACK_DYE = 4340, 2604, 2605, 2325
+local GRAY_DYE, RED_DYE, GREEN_DYE, BLACK_DYE, BLUE_DYE = 4340, 2604, 2605, 2325, 6260
 local RUNE_THREAD = 14341
 local MOSS_AGATE, IRON_BUCKLE = 1206, 7071
-local MAPLE_SEED, STRANGLETHORN_SEED = 17034, 17035
+local MAPLE_SEED, STRANGLETHORN_SEED, SIMPLE_WOOD = 17034, 17035, 4470
 local WEAK_FLUX, STRONG_FLUX, COAL = 2880, 3466, 3857
 
 -- Trainer ranks. Learn the next rank once you reach `skill`, before you hit
@@ -98,11 +100,9 @@ ns.GUIDES = {
 				note = "Vials: Alchemy or Trade Supply vendor, most trainers have one nearby." },
 			{ lo = 10,  hi = 55,  crafts = 45, recipe = "Elixir of Minor Defense", uses = { [SILVERLEAF] = 45, [PEACEBLOOM] = 45, [EMPTY_VIAL] = 45 } },
 			{ lo = 55,  hi = 65,  crafts = 10, recipe = "Minor Mana Potion", uses = { [MAGEROYAL] = 10, [PEACEBLOOM] = 10, [EMPTY_VIAL] = 10 } },
-			{ lo = 65,  hi = 90,  crafts = 27, recipe = "Elixir of Minor Fortitude", uses = { [EARTHROOT] = 54, [PEACEBLOOM] = 27, [EMPTY_VIAL] = 27 },
+			{ lo = 65,  hi = 90,  crafts = 28, recipe = "Elixir of Minor Fortitude", uses = { [EARTHROOT] = 56, [PEACEBLOOM] = 28, [EMPTY_VIAL] = 28 },
 				note = "Turns yellow at 80, so the last 10 points take a few more crafts." },
-			{ lo = 90,  hi = 120, crafts = 30, recipe = "Elixir of Wisdom", uses = { [MAGEROYAL] = 30, [BRIARTHORN] = 60, [EMPTY_VIAL] = 30 },
-				makes = { [ELIXIR_WISDOM] = 30 },
-				note = "Keep the elixirs: your Tailor's Gloves of Meditation use 29 of them." },
+			{ lo = 90,  hi = 120, crafts = 30, recipe = "Elixir of Wisdom", uses = { [MAGEROYAL] = 30, [BRIARTHORN] = 60, [EMPTY_VIAL] = 30 } },
 			{ lo = 120, hi = 130, crafts = 10, recipe = "Lesser Mana Potion", uses = { [MAGEROYAL] = 10, [STRANGLEKELP] = 10, [EMPTY_VIAL] = 10 } },
 			{ lo = 130, hi = 150, crafts = 20, recipe = "Fire Oil", choice = "oil", option = "fireoil",
 				uses = { [FIREFIN] = 40, [EMPTY_VIAL] = 20 }, makes = { [FIRE_OIL] = 40 },
@@ -116,14 +116,13 @@ ns.GUIDES = {
 			{ lo = 165, hi = 195, crafts = 36, recipe = "Mana Potion", uses = { [STRANGLEKELP] = 36, [KINGSBLOOD] = 36, [LEADED_VIAL] = 36 } },
 			{ lo = 195, hi = 225, crafts = 36, recipe = "Nature Protection Potion", uses = { [LIFEROOT] = 36, [STRANGLEKELP] = 36, [LEADED_VIAL] = 36 },
 				note = "Recipe is bind on pickup, buy it on this alt: Bronk or Logannas (Feralas), Glyx Brewright (Stranglethorn), Alchemist Pestlezugg (Tanaris)." },
-			-- 225+ is untested in the guide (beta cap).
 			{ lo = 225, hi = 235, crafts = 26, recipe = "Nature Protection Potion", uses = { [LIFEROOT] = 26, [STRANGLEKELP] = 26, [LEADED_VIAL] = 26 },
 				note = "Green from 230, so expect a few extra crafts." },
 			{ lo = 235, hi = 250, crafts = 15, recipe = "Elixir of Greater Intellect",
 				uses = { [BLINDWEED] = 15, [KHADGARS_WHISKER] = 15, [CRYSTAL_VIAL] = 15 } },
 			{ lo = 250, hi = 260, crafts = 47, recipe = "Stonescale Oil", choice = "eel", option = "stonescale",
 				uses = { [STONESCALE_EEL] = 47, [LEADED_VIAL] = 47 }, makes = { [STONESCALE_OIL] = 94 },
-				note = "2 oils per craft. Keep all 94 for the elixirs at 265." },
+				note = "2 oils per craft. Keep them: the elixirs at 265 use 88." },
 			{ lo = 260, hi = 265, crafts = 10, recipe = "Elixir of Greater Intellect", choice = "eel", option = "stonescale",
 				uses = { [BLINDWEED] = 10, [KHADGARS_WHISKER] = 10, [CRYSTAL_VIAL] = 10 } },
 			{ lo = 250, hi = 265, crafts = 21, recipe = "Elixir of Greater Intellect", choice = "eel", option = "manapot",
@@ -131,9 +130,9 @@ ns.GUIDES = {
 				note = "For when Stonescale Eel is dear. About 21 gets you to 265." },
 			-- The guide's step text says "Elixir of Greater Defense", but its link, mats and
 			-- vendor recipe are all Elixir of Superior Defense (spell 17554).
-			{ lo = 265, hi = 300, crafts = 47, recipe = "Elixir of Superior Defense", choice = "eel", option = "stonescale",
-				uses = { [STONESCALE_OIL] = 94, [SUNGRASS] = 47, [CRYSTAL_VIAL] = 47 },
-				note = "Uses the Stonescale Oil you kept. Recipe: Kor'geld (Orgrimmar) or Soolie Berryfizz (Ironforge)." },
+			{ lo = 265, hi = 300, crafts = 44, recipe = "Elixir of Superior Defense", choice = "eel", option = "stonescale",
+				uses = { [STONESCALE_OIL] = 88, [SUNGRASS] = 44, [CRYSTAL_VIAL] = 44 },
+				note = "Uses the Stonescale Oil you kept. Yellow from 280, so expect a few extra. Recipe: Kor'geld (Orgrimmar) or Soolie Berryfizz (Ironforge)." },
 			{ lo = 265, hi = 300, crafts = 55, recipe = "Superior Mana Potion", choice = "eel", option = "manapot",
 				uses = { [SUNGRASS] = 110, [BLINDWEED] = 110, [CRYSTAL_VIAL] = 55 },
 				note = "Recipe: Algernon (Undercity) or Ulthir (Darnassus)." },
@@ -141,8 +140,11 @@ ns.GUIDES = {
 	},
 	{
 		key = "leatherworking", name = "Leatherworking", skillLine = 165, top = 300,
-		-- One route now: the guide dropped its no-hide alternatives, so there is nothing to pick.
-		choices = {},
+		-- hides: the guide's main route cures hides; "nohide" is its alternative recipe at
+		-- each of those steps (one switch for Light, Medium and Heavy Hides together).
+		choices = {
+			hides = { "hide", "nohide", label = "30-175" },
+		},
 		-- Runecloth drops for everyone, so it is routed here too (the Tailor
 		-- gets first call: guide order decides).
 		mats = { SCRAPS, LIGHT_LEATHER, LIGHT_HIDE, MEDIUM_LEATHER, MEDIUM_HIDE, HEAVY_LEATHER, HEAVY_HIDE, THICK_LEATHER,
@@ -158,51 +160,73 @@ ns.GUIDES = {
 			{ Horde = "Hahrana Ironhide (Camp Mojache, Feralas)", Alliance = "Drakk Stonehand (Aerie Peak, Hinterlands)" }),
 		steps = {
 			{ lo = 1,   hi = 30,  crafts = 35, recipe = "Light Leather", uses = { [SCRAPS] = 105 }, makes = { [LIGHT_LEATHER] = 35 } },
-			{ lo = 30,  hi = 55,  crafts = 27, recipe = "Cured Light Hide", uses = { [LIGHT_HIDE] = 27, [SALT] = 27 },
-				makes = { [CURED_LIGHT] = 27 },
-				note = "Keep 24 for the Light Leather Pants at 100. Salt, thread and dye: Leatherworking Supply vendor by the trainer (in Elwynn, Tharynn Bouden in Goldshire; in Tirisfal, Abigail Shiel in Brill)." },
-			{ lo = 55,  hi = 75,  crafts = 21, recipe = "Embossed Leather Gloves", uses = { [LIGHT_LEATHER] = 63, [COARSE_THREAD] = 42 } },
-			{ lo = 75,  hi = 80,  crafts = 8,  recipe = "Medium Leather", uses = { [LIGHT_LEATHER] = 32 }, makes = { [MEDIUM_LEATHER] = 8 } },
-			{ lo = 80,  hi = 90,  crafts = 10, recipe = "Cured Medium Hide", uses = { [MEDIUM_HIDE] = 10, [SALT] = 10 },
-				makes = { [CURED_MEDIUM] = 10 }, note = "Keep them for the Dark Leather Belts at 115." },
-			{ lo = 90,  hi = 100, crafts = 19, recipe = "Fine Leather Belt", uses = { [LIGHT_LEATHER] = 114, [COARSE_THREAD] = 38 },
-				makes = { [FINE_BELT] = 19 }, note = "Keep 10 belts for the Dark Leather Belts at 115." },
-			{ lo = 100, hi = 115, crafts = 24, recipe = "Light Leather Pants",
-				uses = { [LIGHT_LEATHER] = 240, [CURED_LIGHT] = 24, [FINE_THREAD] = 24 } },
-			{ lo = 115, hi = 125, crafts = 10, recipe = "Dark Leather Belt",
-				uses = { [FINE_BELT] = 10, [CURED_MEDIUM] = 10, [FINE_THREAD] = 20, [GRAY_DYE] = 10 } },
-			{ lo = 125, hi = 130, crafts = 7,  recipe = "Heavy Leather", uses = { [MEDIUM_LEATHER] = 35 }, makes = { [HEAVY_LEATHER] = 7 } },
-			{ lo = 130, hi = 143, crafts = 30, recipe = "Cured Heavy Hide", uses = { [HEAVY_HIDE] = 30, [SALT] = 90 },
-				makes = { [CURED_HEAVY] = 30 },
-				note = "Keep them: 15 for the Barbaric Shoulders at 155, 15 for the Guardian Gloves at 170." },
-			{ lo = 143, hi = 155, crafts = 17, recipe = "Hillman's Leather Gloves", uses = { [MEDIUM_LEATHER] = 238, [FINE_THREAD] = 68 } },
-			{ lo = 155, hi = 170, crafts = 15, recipe = "Barbaric Shoulders",
-				uses = { [HEAVY_LEATHER] = 120, [CURED_HEAVY] = 15, [FINE_THREAD] = 30 } },
-			{ lo = 170, hi = 185, crafts = 15, recipe = "Guardian Gloves",
-				uses = { [HEAVY_LEATHER] = 60, [CURED_HEAVY] = 15, [SILKEN_THREAD] = 15 } },
-			{ lo = 185, hi = 195, crafts = 16, recipe = "Barbaric Harness",
-				uses = { [HEAVY_LEATHER] = 224, [FINE_THREAD] = 32, [IRON_BUCKLE] = 16 },
-				note = "Iron Buckles: a Blacksmith makes them, or the AH." },
-			{ lo = 195, hi = 205, crafts = 12, recipe = "Nightscape Headband", uses = { [THICK_LEATHER] = 60, [SILKEN_THREAD] = 24 } },
+			{ lo = 30,  hi = 50,  crafts = 20, recipe = "Cured Light Hide", choice = "hides", option = "hide",
+				uses = { [LIGHT_HIDE] = 20, [SALT] = 20 }, makes = { [CURED_LIGHT] = 20 },
+				note = "Keep all 20 for the Embossed Leather Pants at 60. Salt, thread and dye: Leatherworking Supply vendor by the trainer (in Elwynn, Tharynn Bouden in Goldshire; in Tirisfal, Abigail Shiel in Brill)." },
+			{ lo = 30,  hi = 45,  crafts = 24, recipe = "Light Armor Kit", choice = "hides", option = "nohide", uses = { [LIGHT_LEATHER] = 24 },
+				note = "For when you have no Light Hides. Thread and dye: Leatherworking Supply vendor by the trainer." },
+			{ lo = 45,  hi = 50,  crafts = 5,  recipe = "Embossed Leather Gloves", choice = "hides", option = "nohide",
+				uses = { [LIGHT_LEATHER] = 15, [COARSE_THREAD] = 10 } },
+			{ lo = 50,  hi = 60,  crafts = 10, recipe = "Embossed Leather Gloves", uses = { [LIGHT_LEATHER] = 30, [COARSE_THREAD] = 20 } },
+			{ lo = 60,  hi = 80,  crafts = 20, recipe = "Embossed Leather Pants", choice = "hides", option = "hide",
+				uses = { [CURED_LIGHT] = 20, [LIGHT_LEATHER] = 120, [COARSE_THREAD] = 40 },
+				note = "Learn Journeyman first or you stop at 75." },
+			{ lo = 60,  hi = 80,  crafts = 24, recipe = "Embossed Leather Gloves", choice = "hides", option = "nohide",
+				uses = { [LIGHT_LEATHER] = 72, [COARSE_THREAD] = 48 }, note = "Learn Journeyman first or you stop at 75." },
+			{ lo = 80,  hi = 95,  crafts = 20, recipe = "Cured Medium Hide", choice = "hides", option = "hide",
+				uses = { [MEDIUM_HIDE] = 20, [SALT] = 20 }, makes = { [CURED_MEDIUM] = 20 },
+				note = "Keep all 20 for the Dark Leather Belts at 105." },
+			{ lo = 80,  hi = 95,  crafts = 19, recipe = "Fine Leather Belt", choice = "hides", option = "nohide",
+				uses = { [LIGHT_LEATHER] = 114, [COARSE_THREAD] = 38 } },
+			{ lo = 95,  hi = 105, crafts = 22, recipe = "Fine Leather Belt", uses = { [LIGHT_LEATHER] = 132, [COARSE_THREAD] = 44 },
+				makes = { [FINE_BELT] = 22 }, note = "Keep 20 belts for the Dark Leather Belts at 105." },
+			{ lo = 105, hi = 125, crafts = 20, recipe = "Dark Leather Belt", choice = "hides", option = "hide",
+				uses = { [FINE_BELT] = 20, [CURED_MEDIUM] = 20, [FINE_THREAD] = 40, [GRAY_DYE] = 20 } },
+			{ lo = 105, hi = 120, crafts = 16, recipe = "Dark Leather Pants", choice = "hides", option = "nohide",
+				uses = { [MEDIUM_LEATHER] = 192, [GRAY_DYE] = 16, [FINE_THREAD] = 16 } },
+			{ lo = 120, hi = 125, crafts = 5,  recipe = "Hillman's Leather Gloves", choice = "hides", option = "nohide",
+				uses = { [MEDIUM_LEATHER] = 70, [FINE_THREAD] = 20 } },
+			{ lo = 125, hi = 130, crafts = 8,  recipe = "Heavy Leather", uses = { [MEDIUM_LEATHER] = 40 }, makes = { [HEAVY_LEATHER] = 8 } },
+			{ lo = 130, hi = 143, crafts = 25, recipe = "Cured Heavy Hide", choice = "hides", option = "hide",
+				uses = { [HEAVY_HIDE] = 25, [SALT] = 75 }, makes = { [CURED_HEAVY] = 25 },
+				note = "Keep them: 15 for the Barbaric Shoulders at 150, 10 for the Guardian Gloves at 165." },
+			{ lo = 143, hi = 150, crafts = 8,  recipe = "Hillman's Leather Gloves", choice = "hides", option = "hide",
+				uses = { [MEDIUM_LEATHER] = 112, [FINE_THREAD] = 32 } },
+			{ lo = 130, hi = 150, crafts = 21, recipe = "Hillman's Leather Gloves", choice = "hides", option = "nohide",
+				uses = { [MEDIUM_LEATHER] = 294, [FINE_THREAD] = 84 } },
+			{ lo = 150, hi = 165, crafts = 15, recipe = "Barbaric Shoulders", choice = "hides", option = "hide",
+				uses = { [HEAVY_LEATHER] = 120, [CURED_HEAVY] = 15, [FINE_THREAD] = 30 },
+				note = "Only the Expert trainers teach this one. Learn Expert there too, or you stop at 150." },
+			{ lo = 150, hi = 165, crafts = 15, recipe = "Barbaric Leggings", choice = "hides", option = "nohide",
+				uses = { [HEAVY_LEATHER] = 150, [MOSS_AGATE] = 15, [FINE_THREAD] = 30 },
+				note = "Pattern (bind on pickup): Jandia (Freewind Post) or Lardan (Astranaar). Moss Agate: the AH. Learn Expert first, or you stop at 150." },
+			{ lo = 165, hi = 175, crafts = 10, recipe = "Guardian Gloves", choice = "hides", option = "hide",
+				uses = { [HEAVY_LEATHER] = 40, [CURED_HEAVY] = 10, [SILKEN_THREAD] = 10 } },
+			{ lo = 165, hi = 175, crafts = 10, recipe = "Barbaric Harness", choice = "hides", option = "nohide",
+				uses = { [HEAVY_LEATHER] = 140, [FINE_THREAD] = 20, [IRON_BUCKLE] = 10 } },
+			{ lo = 175, hi = 185, crafts = 10, recipe = "Barbaric Harness",
+				uses = { [HEAVY_LEATHER] = 140, [FINE_THREAD] = 20, [IRON_BUCKLE] = 10 },
+				note = "Iron Buckles: a Blacksmith makes them, or the AH. None around? 10 Thick Armor Kits instead (50 Thick Leather, 10 Silken Thread)." },
+			{ lo = 185, hi = 205, crafts = 22, recipe = "Nightscape Headband", uses = { [THICK_LEATHER] = 110, [SILKEN_THREAD] = 44 } },
 			{ lo = 205, hi = 235, crafts = 36, recipe = "Nightscape Pants", uses = { [THICK_LEATHER] = 504, [SILKEN_THREAD] = 144 },
-				note = "Only the Artisan trainers teach this one, not the Expert trainers. Nightscape Boots work too, but vendor for less." },
-			-- 235-300 (guide, still "untested on live"). Rugged Leather: 1,030 in all; Runecloth: 530.
+				note = "Only the Artisan trainers teach this one, not the Expert trainers. Learn Artisan there too, or you stop at 225. Nightscape Boots work too, but vendor for less." },
+			-- 235-300. Rugged Leather: 974 in all; Runecloth: 490.
 			{ lo = 235, hi = 265, crafts = 36, recipe = "Wicked Leather Gauntlets",
 				uses = { [RUGGED_LEATHER] = 288, [BLACK_DYE] = 36, [RUNE_THREAD] = 36 },
 				note = "Pattern: Werg Thickblade (Tirisfal Glades) or Leonard Porter (Western Plaguelands). Black Dye and Rune Thread: Tailoring/Leatherworking Supply vendor. Got the Blue Suede Shoes pattern? Make those instead (same leather, Blue Dye for Black), they vendor for more." },
-			{ lo = 265, hi = 300, crafts = 53, recipe = "Runic Leather Headband",
-				uses = { [RUGGED_LEATHER] = 742, [RUNECLOTH] = 530, [RUNE_THREAD] = 53 },
-				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). With the patterns, Blue Suede Bracers work from 275 (10 Rugged Leather, 1 Blue Dye each) and Blue Suede Hats from 280 (they need another leatherworker's Sewing Machine)." },
+			{ lo = 265, hi = 300, crafts = 49, recipe = "Runic Leather Headband",
+				uses = { [RUGGED_LEATHER] = 686, [RUNECLOTH] = 490, [RUNE_THREAD] = 49 },
+				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). Yellow from 285, green from 295, so expect a few extra. Cheaper with the patterns: Tooled Leather Bracers from 270 (10 Rugged Leather, 1 Orange Dye each), Blue Suede Bracers from 275 (10 Rugged Leather, 1 Blue Dye each), Blue Suede Hats from 280 (they need another leatherworker's Sewing Machine)." },
 		},
 	},
 	{
-		key = "tailoring", name = "Tailoring", skillLine = 197, top = 280,
+		key = "tailoring", name = "Tailoring", skillLine = 197, top = 300,
 		-- No routes to pick: the guide's one alternative (Runecloth Belts for the
 		-- bags at 215) is in that step's note.
 		choices = {},
-		-- Cloth drops for everyone, so every alt routes it here. The elixirs
-		-- come from the Alchemy alt (or the AH); Rugged Leather from the Skinners.
-		mats = { LINEN, WOOL, SILK, MAGEWEAVE, RUNECLOTH, RUGGED_LEATHER, IRONWEB_SILK, ELIXIR_WISDOM },
+		-- Cloth drops for everyone, so every alt routes it here. Heavy and Rugged
+		-- Leather come from the Skinners (the Leatherworker gets first call: guide order decides).
+		mats = { LINEN, WOOL, SILK, MAGEWEAVE, RUNECLOTH, HEAVY_LEATHER, RUGGED_LEATHER, IRONWEB_SILK },
 		madeFrom = {
 			[BOLT_LINEN] = { LINEN, 2 }, [BOLT_WOOL] = { WOOL, 3 },
 			[BOLT_SILK] = { SILK, 4 }, [BOLT_MAGEWEAVE] = { MAGEWEAVE, 5 },
@@ -217,43 +241,48 @@ ns.GUIDES = {
 			{ lo = 1,   hi = 30,  crafts = 30, recipe = "Bolt of Linen Cloth", uses = { [LINEN] = 60 }, makes = { [BOLT_LINEN] = 30 },
 				note = "Keep the bolts for the belts. Thread and dye: Tailoring Supply vendor by the trainer (in Tirisfal, Abigail Shiel in Brill)." },
 			{ lo = 30,  hi = 55,  crafts = 28, recipe = "Linen Belt", uses = { [BOLT_LINEN] = 28, [COARSE_THREAD] = 28 } },
-			{ lo = 55,  hi = 80,  crafts = 45, recipe = "Bolt of Woolen Cloth", uses = { [WOOL] = 135 }, makes = { [BOLT_WOOL] = 45 },
-				note = "Learn Journeyman first or you stop at 75. You need 153 bolts (459 Wool) through 140, so make them all now if you like." },
+			{ lo = 55,  hi = 80,  crafts = 37, recipe = "Bolt of Woolen Cloth", uses = { [WOOL] = 111 }, makes = { [BOLT_WOOL] = 37 },
+				note = "Learn Journeyman first or you stop at 75. Keep the bolts for the capes and shoulders." },
 			{ lo = 80,  hi = 95,  crafts = 22, recipe = "Woolen Cape", uses = { [BOLT_WOOL] = 22, [FINE_THREAD] = 22 },
 				note = "If the bolts already took you past 80, make capes until 95." },
 			{ lo = 95,  hi = 100, crafts = 5,  recipe = "Double-stitched Woolen Shoulders", uses = { [BOLT_WOOL] = 15, [FINE_THREAD] = 10 } },
 			{ lo = 100, hi = 120, crafts = 54, recipe = "Bolt of Silk Cloth",
 				uses = { [SILK] = 216 }, makes = { [BOLT_SILK] = 54 },
-				note = "Keep the bolts: 184 (736 Silk) through 190." },
-			{ lo = 120, hi = 140, crafts = 29, recipe = "Gloves of Meditation",
-				uses = { [BOLT_WOOL] = 116, [FINE_THREAD] = 87, [ELIXIR_WISDOM] = 29 },
-				note = "Elixir of Wisdom: your Alchemy alt makes 30 at 90-120, or the AH. Yellow from 125, so expect a few extra crafts." },
+				note = "Keep the bolts: 203 (812 Silk) through 185, so make them all now if you like." },
+			{ lo = 120, hi = 125, crafts = 5,  recipe = "Azure Silk Hood", uses = { [BOLT_SILK] = 10, [BLUE_DYE] = 10, [FINE_THREAD] = 5 } },
+			{ lo = 125, hi = 140, crafts = 15, recipe = "Small Silk Pack",
+				uses = { [BOLT_SILK] = 45, [HEAVY_LEATHER] = 30, [FINE_THREAD] = 45 } },
 			{ lo = 140, hi = 150, crafts = 23, recipe = "Bolt of Mageweave",
 				uses = { [MAGEWEAVE] = 115 }, makes = { [BOLT_MAGEWEAVE] = 23 },
-				note = "Keep the bolts: 157 (785 Mageweave) through 225. Bolts off the AH are fine if they're cheaper than the cloth." },
-			{ lo = 150, hi = 170, crafts = 20, recipe = "Crimson Silk Vest", uses = { [BOLT_SILK] = 80, [RED_DYE] = 40, [FINE_THREAD] = 40 } },
-			{ lo = 170, hi = 190, crafts = 26, recipe = "Crimson Silk Pantaloons", uses = { [BOLT_SILK] = 104, [RED_DYE] = 52, [SILKEN_THREAD] = 52 },
-				note = "Yellow at 180." },
-			{ lo = 190, hi = 200, crafts = 19, recipe = "Black Mageweave Leggings", uses = { [BOLT_MAGEWEAVE] = 38, [SILKEN_THREAD] = 57 },
+				note = "Only the Expert trainers teach this one. Keep the bolts: 144 (720 Mageweave) through 225. Bolts off the AH are fine if they're cheaper than the cloth." },
+			{ lo = 150, hi = 170, crafts = 20, recipe = "Crimson Silk Vest", uses = { [BOLT_SILK] = 80, [RED_DYE] = 40, [FINE_THREAD] = 40 },
+				note = "Expert first, or you stop at 150." },
+			{ lo = 170, hi = 185, crafts = 17, recipe = "Crimson Silk Pantaloons", uses = { [BOLT_SILK] = 68, [RED_DYE] = 34, [SILKEN_THREAD] = 34 } },
+			{ lo = 185, hi = 200, crafts = 22, recipe = "Black Mageweave Leggings", uses = { [BOLT_MAGEWEAVE] = 44, [SILKEN_THREAD] = 66 },
 				note = "Yellow the whole way, so expect a few extra crafts." },
 			{ lo = 200, hi = 205, crafts = 5,  recipe = "Black Mageweave Shoulders", uses = { [BOLT_MAGEWEAVE] = 15, [HEAVY_SILKEN_THREAD] = 10 },
-				note = "Only the Artisan trainers teach this one, not the Expert trainers." },
+				note = "Only the Artisan trainers teach this one, not the Expert trainers. Alliance: Theramore sells no Rune Thread, bring it." },
 			{ lo = 205, hi = 215, crafts = 23, recipe = "Bolt of Runecloth",
 				uses = { [RUNECLOTH] = 115 }, makes = { [BOLT_RUNECLOTH] = 23 },
 				note = "Keep the bolts: 311 (1,555 Runecloth) through 280, so make them all now if you like." },
-			{ lo = 215, hi = 225, crafts = 26, recipe = "Mageweave Bag", uses = { [BOLT_MAGEWEAVE] = 104, [SILKEN_THREAD] = 52 },
-				note = "Don't want the bags? 10 Runecloth Belts instead (30 Bolts of Runecloth, 10 Rune Thread)." },
-			-- 225-280 (guide, "not final yet", untested on live).
+			{ lo = 215, hi = 225, crafts = 17, recipe = "Red Mageweave Bag",
+				uses = { [BOLT_MAGEWEAVE] = 85, [RED_DYE] = 34, [HEAVY_SILKEN_THREAD] = 34 },
+				note = "Yellow the whole way. Don't want the bags? 10 Runecloth Belts instead (30 Bolts of Runecloth, 10 Rune Thread)." },
 			{ lo = 225, hi = 240, crafts = 24, recipe = "Runecloth Belt", uses = { [BOLT_RUNECLOTH] = 72, [RUNE_THREAD] = 24 },
 				note = "Artisan first." },
 			{ lo = 240, hi = 250, crafts = 11, recipe = "Runecloth Gloves",
 				uses = { [BOLT_RUNECLOTH] = 44, [RUGGED_LEATHER] = 44, [RUNE_THREAD] = 11 },
-				note = "Pattern: Qia (Everlook, Winterspring)." },
+				note = "Pattern: Qia (Everlook bank, Winterspring). With the Brightcloth Cloak pattern, 11 cloaks work too (44 bolts, 22 Gold Bar)." },
 			{ lo = 250, hi = 280, crafts = 39, recipe = "Runecloth Cuffs",
 				uses = { [BOLT_RUNECLOTH] = 195, [IRONWEB_SILK] = 39, [RUNE_THREAD] = 39 },
-				note = "Pattern: Pexmit (Mount Hyjal). Bind on pickup, buy it on this alt. Yellow from 265, so expect a few extra crafts." },
-			-- 280-300 isn't in the guide's list yet. Its candidates: Runecloth Shoulders (world drop) or
-			-- Wizardweave Turban (rare) to 300; Runecloth Headband or more Cuffs only reach 290.
+				note = { Horde = "Pattern: Pexmit (Mount Hyjal), bind on pickup, or the quest Threading a Solution from Kal'tinzan (Elderwild, Hyjal). Yellow from 265, so expect a few extra crafts.",
+					Alliance = "Pattern: Pexmit (Mount Hyjal). Bind on pickup, buy it on this alt. Yellow from 265, so expect a few extra crafts." } },
+			-- 280-300 depends on the pattern you can get; the guide's first pick is the Shoulders
+			-- (world drop). Wizardweave Turban (rare) also reaches 300: 58 turbans, 348 bolts,
+			-- 232 Dream Dust, 58 Star Ruby. Runecloth Headband or more Cuffs only reach 290.
+			{ lo = 280, hi = 300, crafts = 58, recipe = "Runecloth Shoulders",
+				uses = { [BOLT_RUNECLOTH] = 406, [IRONWEB_SILK] = 116, [RUGGED_LEATHER] = 232, [RUNE_THREAD] = 58 },
+				note = "Pattern: world drop, check the AH. 406 more bolts (2,030 Runecloth). No pattern? A Wizardweave Turban pattern reaches 300 too; Runecloth Headbands or more Cuffs stop at 290." },
 		},
 	},
 	{
@@ -261,13 +290,14 @@ ns.GUIDES = {
 		choices = {
 			ench = { "essence", "dust", "noformula", label = "20-150" },
 			vision = { "souldust", "visiondust", label = "185-200" },
-			lotus = { "manaoil", "bracer", label = "250-265" },
+			lotus = { "manaoil", "bracer", label = "250-270" },
+			wizard = { "wizardoil", "shields", label = "275-295" },
 		},
 		-- Dusts and essences mostly come from this alt's own disenchanting;
 		-- the rods come from the Blacksmith.
 		mats = { STRANGE_DUST, LESSER_MAGIC, SOUL_DUST, VISION_DUST, DREAM_DUST, ILLUSION_DUST,
 			GREATER_ASTRAL, GREATER_MYSTIC, LESSER_NETHER, GREATER_ETERNAL, SMALL_BRILLIANT, LARGE_BRILLIANT,
-			SHADOWGEM, IRIDESCENT_PEARL, BLACK_PEARL, GOLDEN_PEARL, PURPLE_LOTUS,
+			SHADOWGEM, IRIDESCENT_PEARL, BLACK_PEARL, GOLDEN_PEARL, PURPLE_LOTUS, FIREBLOOM,
 			SILVER_ROD, GOLDEN_ROD, TRUESILVER_ROD, ARCANITE_ROD },
 		madeFrom = {},
 		ranks = ranks(
@@ -285,21 +315,25 @@ ns.GUIDES = {
 				uses = { [STRANGE_DUST] = 50 } },
 			{ lo = 70,  hi = 109, crafts = 49, recipe = "Enchant Chest - Minor Absorption", choice = "ench", options = { "essence", "noformula" },
 				uses = { [LESSER_MAGIC] = 49 }, note = "Journeyman first." },
-			{ lo = 70,  hi = 100, crafts = 30, recipe = "Enchant Bracer - Minor Stamina", choice = "ench", option = "dust",
-				uses = { [STRANGE_DUST] = 60 }, note = "Journeyman first." },
+			{ lo = 70,  hi = 85,  crafts = 21, recipe = "Enchant Chest - Inferior Stamina", choice = "ench", option = "dust",
+				uses = { [STRANGE_DUST] = 21 }, note = "Journeyman first." },
+			{ lo = 85,  hi = 100, crafts = 15, recipe = "Enchant Bracer - Minor Stamina", choice = "ench", option = "dust",
+				uses = { [STRANGE_DUST] = 30 } },
 			{ lo = 100, hi = 109, crafts = 9,  recipe = "Enchant Cloak - Minor Protection", choice = "ench", option = "dust",
 				uses = { [STRANGE_DUST] = 18 } },
 			{ lo = 109, hi = 110, crafts = 1,  recipe = "Runed Silver Rod",
 				uses = { [SILVER_ROD] = 1, [STRANGE_DUST] = 3, [LESSER_MAGIC] = 4, [SHADOWGEM] = 1 },
 				note = "Silver Rod: your Blacksmith makes it (Silver Bar + 2 Rough Grinding Stone), or the AH." },
-			{ lo = 110, hi = 130, crafts = 20, recipe = "Enchant 2H Weapon - Lesser Intellect", choice = "ench", option = "essence",
-				uses = { [LESSER_MAGIC] = 80 },
+			{ lo = 110, hi = 125, crafts = 23, recipe = "Greater Magic Wand", choice = "ench", options = { "essence", "noformula" },
+				uses = { [LESSER_MAGIC] = 46, [SIMPLE_WOOD] = 23 }, note = "Simple Wood is vendor-bought." },
+			{ lo = 125, hi = 150, crafts = 37, recipe = "Enchant 2H Weapon - Lesser Intellect", choice = "ench", option = "essence",
+				uses = { [LESSER_MAGIC] = 148 },
 				note = "Formula: Kithas (Orgrimmar), Nata Dawnstrider (Thunder Bluff), Leo Sarn (Silverpine), Tilli Thistlefuzz (Ironforge). Buy Minor Mana Oil and Lesser Wizard Oil there too, for 150 and 200." },
-			{ lo = 130, hi = 150, crafts = 32, recipe = "Enchant 2H Weapon - Lesser Intellect", choice = "ench", option = "essence",
-				uses = { [LESSER_MAGIC] = 128 } },
-			{ lo = 110, hi = 130, crafts = 32, recipe = "Enchant Cloak - Minor Protection", choice = "ench", options = { "dust", "noformula" },
-				uses = { [STRANGE_DUST] = 64 } },
-			{ lo = 130, hi = 150, crafts = 20, recipe = "Enchant Boots - Minor Stamina", choice = "ench", options = { "dust", "noformula" },
+			{ lo = 125, hi = 150, crafts = 25, recipe = "Enchant Boots - Minor Stamina", choice = "ench", option = "noformula",
+				uses = { [STRANGE_DUST] = 100 }, note = "The guide's route for when you skip the Lesser Intellect formula." },
+			{ lo = 110, hi = 130, crafts = 29, recipe = "Enchant Cloak - Minor Protection", choice = "ench", option = "dust",
+				uses = { [STRANGE_DUST] = 58 }, note = "Yellow the whole way. Not at 130 after these? Start the boots." },
+			{ lo = 130, hi = 150, crafts = 20, recipe = "Enchant Boots - Minor Stamina", choice = "ench", option = "dust",
 				uses = { [STRANGE_DUST] = 80 },
 				note = "If 20 Soul Dust costs less than 80 Strange Dust, make Enchant Bracer - Lesser Stamina instead." },
 			{ lo = 150, hi = 151, crafts = 1,  recipe = "Runed Golden Rod",
@@ -308,8 +342,8 @@ ns.GUIDES = {
 				uses = { [SOUL_DUST] = 16, [MAPLE_SEED] = 32, [LEADED_VIAL] = 16 },
 				note = "Formula: Kithas, Nata Dawnstrider, Thaddeus Webb (Undercity), Vaean (Darnassus), Tilli Thistlefuzz, Jessara Cordell (Stormwind). Maple Seed: Reagent vendor. Leaded Vial: Alchemy Supply." },
 			{ lo = 165, hi = 185, crafts = 22, recipe = "Enchant Boots - Lesser Agility", uses = { [SOUL_DUST] = 22 } },
-			{ lo = 185, hi = 200, crafts = 25, recipe = "Enchant Boots - Lesser Agility", choice = "vision", option = "souldust",
-				uses = { [SOUL_DUST] = 25 }, note = "Yellow, so expect extra crafts. Switch to Bracer - Strength if 2 Vision Dust costs less than 3 Soul Dust." },
+			{ lo = 185, hi = 200, crafts = 22, recipe = "Enchant Boots - Lesser Agility", choice = "vision", option = "souldust",
+				uses = { [SOUL_DUST] = 22 }, note = "Yellow from 180, so expect a few extra. Switch to Bracer - Strength if 2 Vision Dust costs less than 3 Soul Dust." },
 			{ lo = 185, hi = 200, crafts = 15, recipe = "Enchant Bracer - Strength", choice = "vision", option = "visiondust",
 				uses = { [VISION_DUST] = 15 } },
 			{ lo = 200, hi = 201, crafts = 1,  recipe = "Runed Truesilver Rod",
@@ -318,16 +352,22 @@ ns.GUIDES = {
 				uses = { [VISION_DUST] = 25, [STRANGLETHORN_SEED] = 50, [LEADED_VIAL] = 25 },
 				note = "Stranglethorn Seed: Reagent vendor. Leaded Vial: Alchemy Supply." },
 			{ lo = 220, hi = 225, crafts = 5,  recipe = "Enchant Cloak - Greater Defense", uses = { [VISION_DUST] = 5 } },
-			-- 225+ is untested in the guide (beta cap); it's the Classic route.
-			{ lo = 225, hi = 250, crafts = 37, recipe = "Enchant Gloves - Agility", uses = { [VISION_DUST] = 37 },
-				note = "Artisan: Annora in Uldaman (back entrance), she spawns once her room is cleared. Learn everything she teaches while you're there, and bring about 50 Vision Dust to reach 250." },
-			{ lo = 250, hi = 265, crafts = 20, recipe = "Lesser Mana Oil", choice = "lotus", option = "manaoil",
-				uses = { [DREAM_DUST] = 20, [PURPLE_LOTUS] = 20, [CRYSTAL_VIAL] = 20 },
-				note = "Formula: Kania, upstairs at the Silithus inn. Crystal Vial: Mishta there, or any Alchemy Supply vendor." },
-			{ lo = 250, hi = 265, crafts = 20, recipe = "Enchant Bracer - Greater Strength", choice = "lotus", option = "bracer",
-				uses = { [DREAM_DUST] = 20, [LESSER_NETHER] = 40 }, note = "Taught by Annora. For when there's no Purple Lotus." },
-			{ lo = 265, hi = 299, crafts = 40, recipe = "Enchant Shield - Greater Stamina", uses = { [DREAM_DUST] = 240 },
-				note = "Formula: Daniel Bartlett (Undercity), Mythrin'dir (Darnassus). Bind on pickup, buy it on this alt. Yellow from 285, so expect a few extra." },
+			{ lo = 225, hi = 250, crafts = 34, recipe = "Enchant Gloves - Agility", uses = { [VISION_DUST] = 34 },
+				note = "Artisan: Annora in Uldaman (back entrance), she spawns once her room is cleared. Learn everything she teaches while you're there (about 12g), and bring about 50 Vision Dust to reach 250. Yellow from 230." },
+			{ lo = 250, hi = 270, crafts = 26, recipe = "Lesser Mana Oil", choice = "lotus", option = "manaoil",
+				uses = { [DREAM_DUST] = 26, [PURPLE_LOTUS] = 26, [CRYSTAL_VIAL] = 26 },
+				note = "Formula: Kania, upstairs at the Silithus inn; buy Formula: Wizard Oil from her too, for 275. Crystal Vial: Mishta there, or any Alchemy Supply vendor." },
+			{ lo = 250, hi = 270, crafts = 23, recipe = "Enchant Bracer - Greater Strength", choice = "lotus", option = "bracer",
+				uses = { [DREAM_DUST] = 23, [LESSER_NETHER] = 46 }, note = "Taught by Annora. For when there's no Purple Lotus." },
+			{ lo = 270, hi = 275, crafts = 5,  recipe = "Enchant Shield - Greater Stamina", uses = { [DREAM_DUST] = 30 },
+				note = "Formula: Daniel Bartlett (Undercity), Mythrin'dir (Darnassus). Bind on pickup, buy it on this alt. You make these again at 295." },
+			{ lo = 275, hi = 295, crafts = 26, recipe = "Wizard Oil", choice = "wizard", option = "wizardoil",
+				uses = { [ILLUSION_DUST] = 78, [FIREBLOOM] = 52, [CRYSTAL_VIAL] = 26 },
+				note = "Formula: Kania (Silithus). From 290 you can make the Runed Arcanite Rod (last step)." },
+			{ lo = 275, hi = 295, crafts = 23, recipe = "Enchant Shield - Greater Stamina", choice = "wizard", option = "shields",
+				uses = { [DREAM_DUST] = 138 }, note = "For when Illusion Dust is dear." },
+			{ lo = 295, hi = 299, crafts = 8,  recipe = "Enchant Shield - Greater Stamina", uses = { [DREAM_DUST] = 48 },
+				note = "If Wizard Oil sells well, about 15 more oils work instead." },
 			{ lo = 299, hi = 300, crafts = 1,  recipe = "Runed Arcanite Rod",
 				uses = { [ARCANITE_ROD] = 1, [GOLDEN_PEARL] = 1, [ILLUSION_DUST] = 10, [GREATER_ETERNAL] = 4, [SMALL_BRILLIANT] = 4, [LARGE_BRILLIANT] = 2 },
 				note = "Formula: Lorelae Wintersong, Nighthaven (Moonglade). You can make it from 290; one more shield gives the last point if you'd rather wait." },
@@ -337,13 +377,16 @@ ns.GUIDES = {
 		key = "blacksmithing", name = "Blacksmithing", skillLine = 164, top = 300,
 		choices = {
 			rod = { "silverrod", "belt", label = "75-80" },
-			spurs = { "breastplate", "spurs", label = "215-225" },
+			silver = { "gauntlets", "warhammer", label = "125-140" },
+			spurs = { "heavymithril", "spurs", label = "215-245" },
+			finish = { "imperial", "radiant", "thorium", label = "270-300" },
 		},
-		-- Ore, stone and gems come from the Miner, leather from the Skinners.
+		-- Ore, stone and gems come from the Miner, leather from the Skinners, the
+		-- Mageweave for the coifs from anyone (the Tailor gets first call).
 		-- Bars are smelted from ore (or bought), so shortfalls show as ore.
 		mats = { ROUGH_STONE, COARSE_STONE, HEAVY_STONE, SOLID_STONE, DENSE_STONE,
 			COPPER_ORE, TIN_ORE, SILVER_ORE, IRON_ORE, MITHRIL_ORE, THORIUM_ORE, TRUESILVER_ORE,
-			MEDIUM_LEATHER, HEAVY_LEATHER, THICK_LEATHER, RUGGED_LEATHER,
+			MEDIUM_LEATHER, HEAVY_LEATHER, THICK_LEATHER, RUGGED_LEATHER, MAGEWEAVE,
 			CITRINE, STAR_RUBY, AQUAMARINE },
 		madeFrom = {
 			[ROUGH_GS] = { ROUGH_STONE, 2 }, [COARSE_GS] = { COARSE_STONE, 2 },
@@ -371,16 +414,19 @@ ns.GUIDES = {
 				note = "Your Enchanter needs one of these at 109; the rest sell." },
 			{ lo = 75,  hi = 80,  crafts = 5,  recipe = "Runed Copper Belt", choice = "rod", option = "belt", uses = { [COPPER_BAR] = 50 },
 				note = "For when a Silver Bar costs more than 10 Copper Bars." },
-			{ lo = 80,  hi = 95,  crafts = 18, recipe = "Runed Copper Belt", uses = { [COPPER_BAR] = 180 } },
+			{ lo = 80,  hi = 95,  crafts = 15, recipe = "Rough Bronze Leggings", uses = { [BRONZE_BAR] = 90 } },
 			{ lo = 95,  hi = 100, crafts = 5,  recipe = "Patterned Bronze Bracers", uses = { [BRONZE_BAR] = 25, [COARSE_GS] = 10 } },
 			{ lo = 100, hi = 112, crafts = 20, recipe = "Heavy Grinding Stone", uses = { [HEAVY_STONE] = 60 }, makes = { [HEAVY_GS] = 20 },
 				note = "Keep all 20 for the Golden Scale Bracers at 180; they need 40, so 20 more (60 Heavy Stone) get made then." },
 			{ lo = 112, hi = 125, crafts = 13, recipe = "Patterned Bronze Bracers", uses = { [BRONZE_BAR] = 65, [COARSE_GS] = 26 } },
-			{ lo = 125, hi = 140, crafts = 24, recipe = "Bronze Shortsword", uses = { [BRONZE_BAR] = 120, [WEAK_FLUX] = 96, [MEDIUM_LEATHER] = 48 },
-				note = "Flux: Blacksmithing Supply vendor by the trainer in every capital. If you disenchant your greens, 24 Patterned Bronze Bracers (48 Coarse Grinding Stone) work instead." },
-			{ lo = 140, hi = 150, crafts = 10, recipe = "Bronze Warhammer", uses = { [BRONZE_BAR] = 80, [STRONG_FLUX] = 10, [MEDIUM_LEATHER] = 10 } },
-			{ lo = 150, hi = 175, crafts = 30, recipe = "Green Iron Bracers", uses = { [IRON_BAR] = 180, [GREEN_DYE] = 30 },
-				note = "Expert first. Green Dye: Tamar (Orgrimmar) or Bombus Finespindle (Ironforge)." },
+			{ lo = 125, hi = 140, crafts = 15, recipe = "Silvered Bronze Gauntlets", choice = "silver", option = "gauntlets",
+				uses = { [BRONZE_BAR] = 120, [SILVER_BAR] = 15, [COARSE_GS] = 30 },
+				note = "Make 30 more Coarse Grinding Stones for these (60 Coarse Stone)." },
+			{ lo = 125, hi = 140, crafts = 15, recipe = "Bronze Warhammer", choice = "silver", option = "warhammer",
+				uses = { [BRONZE_BAR] = 120, [STRONG_FLUX] = 15, [MEDIUM_LEATHER] = 15 },
+				note = "For when Silver Bars are dear. Strong Flux: Blacksmithing Supply vendor by the trainer in every capital." },
+			{ lo = 140, hi = 175, crafts = 40, recipe = "Green Iron Bracers", uses = { [IRON_BAR] = 240, [GREEN_DYE] = 40 },
+				note = "Only the Expert trainers teach this one. Learn Expert there too, or you stop at 150. Green Dye: Tamar (Orgrimmar) or Bombus Finespindle (Ironforge)." },
 			{ lo = 175, hi = 180, crafts = 8,  recipe = "Solid Grinding Stone", uses = { [SOLID_STONE] = 32 }, makes = { [SOLID_GS] = 8 },
 				note = "Keep all 8: 6 for the Heavy Mithril Axes at 210." },
 			{ lo = 180, hi = 195, crafts = 20, recipe = "Golden Scale Bracers", uses = { [STEEL_BAR] = 100, [HEAVY_GS] = 40 },
@@ -389,27 +435,42 @@ ns.GUIDES = {
 			{ lo = 210, hi = 215, crafts = 6,  recipe = "Heavy Mithril Axe",
 				uses = { [MITHRIL_BAR] = 72, [CITRINE] = 12, [SOLID_GS] = 6, [HEAVY_LEATHER] = 24 },
 				note = "Keep 2 in case you go Weaponsmith." },
-			{ lo = 215, hi = 225, crafts = 10, recipe = "Heavy Mithril Breastplate", choice = "spurs", option = "breastplate",
-				uses = { [MITHRIL_BAR] = 160 }, note = "Artisan: Brikk Keencraft, Booty Bay. Keep 2 in case you go Armorsmith." },
+			-- 215-245: two tabs in the guide. The Mithril Spurs plans are a world drop (AH) and
+			-- save about 130 Thorium Bar and 100 Mithril Bar; without them it is the Heavy Mithril tab.
+			{ lo = 215, hi = 225, crafts = 10, recipe = "Mithril Coif", choice = "spurs", option = "heavymithril",
+				uses = { [MITHRIL_BAR] = 100, [MAGEWEAVE] = 60 },
+				note = "Artisan: Brikk Keencraft, Booty Bay; only he teaches this one. Keep 2 in case you go Armorsmith." },
 			{ lo = 215, hi = 225, crafts = 10, recipe = "Mithril Spurs", choice = "spurs", option = "spurs",
-				uses = { [MITHRIL_BAR] = 40, [SOLID_GS] = 30 }, note = "Plans: Mithril Spurs is a world drop, check the AH." },
-			-- 225-300 (guide, still "untested on live"). The Imperial Plate plans come from
-			-- Derotain Mudsipper's quests in Gadgetzan (20/20/40/60 Thorium Bar each, 140 in all,
-			-- on top of the 1,770 below). The guide assumes the quests dropped from skill 265 to
-			-- 240 along with the belt, but couldn't test it. World-drop plans that work from 240
-			-- instead: Dazzling Mithril Rapier, Runed Mithril Hammer, Thorium Bracers.
-			{ lo = 225, hi = 230, crafts = 5,  recipe = "Dense Sharpening Stone", uses = { [DENSE_STONE] = 5 } },
-			{ lo = 230, hi = 240, crafts = 16, recipe = "Heavy Mithril Boots", uses = { [MITHRIL_BAR] = 224, [THICK_LEATHER] = 64 },
-				note = "Keep 2 in case you go Armorsmith. With the Mithril Spurs plans, 16 spurs work here too (64 Mithril Bar, 48 Solid Grinding Stone)." },
-			{ lo = 240, hi = 245, crafts = 5,  recipe = "Imperial Plate Belt",
+				uses = { [MITHRIL_BAR] = 40, [SOLID_GS] = 30 },
+				note = "Plans: Mithril Spurs is a world drop, check the AH. Artisan: Brikk Keencraft, Booty Bay." },
+			{ lo = 225, hi = 235, crafts = 16, recipe = "Dense Sharpening Stone", uses = { [DENSE_STONE] = 16 } },
+			{ lo = 235, hi = 240, crafts = 11, recipe = "Heavy Mithril Boots", choice = "spurs", option = "heavymithril",
+				uses = { [MITHRIL_BAR] = 154, [THICK_LEATHER] = 44 }, note = "Keep 2 in case you go Armorsmith." },
+			-- The Imperial Plate plans come from Derotain Mudsipper's quests in Gadgetzan (level 50;
+			-- do his A Blue Light Bargain first). Each costs Thorium Bars on top of the crafts below:
+			-- belt 20, bracers 20, boots and leggings 100 together.
+			{ lo = 240, hi = 245, crafts = 5,  recipe = "Imperial Plate Belt", choice = "spurs", option = "heavymithril",
 				uses = { [THORIUM_BAR] = 110, [RUGGED_LEATHER] = 30, [AQUAMARINE] = 5 },
-				note = "Plans: Derotain Mudsipper (Gadgetzan) quest, 20 Thorium Bar. Bring 250 Thorium Bar for the whole chain." },
+				note = "Plans: Derotain Mudsipper (Gadgetzan) quest, 20 Thorium Bar; bring 40 to get the bracers plans too. World-drop plans that work from 240 to 255 instead: Dazzling Mithril Rapier, Runed Mithril Hammer, Thorium Bracers." },
+			{ lo = 235, hi = 245, crafts = 28, recipe = "Mithril Spurs", choice = "spurs", option = "spurs",
+				uses = { [MITHRIL_BAR] = 112, [SOLID_GS] = 84 },
+				note = "The next plans come from Derotain Mudsipper in Gadgetzan: bring 20 Thorium Bar." },
 			{ lo = 245, hi = 270, crafts = 27, recipe = "Imperial Plate Bracers", uses = { [THORIUM_BAR] = 540, [STAR_RUBY] = 27 },
-				note = "Plans: the next Derotain quest, 20 Thorium Bar." },
-			{ lo = 270, hi = 290, crafts = 20, recipe = "Imperial Plate Boots",
-				uses = { [THORIUM_BAR] = 680, [STAR_RUBY] = 20, [AQUAMARINE] = 20 }, note = "Plans: Derotain quest, 40 Thorium Bar." },
-			{ lo = 290, hi = 300, crafts = 10, recipe = "Imperial Plate Leggings", uses = { [THORIUM_BAR] = 440, [STAR_RUBY] = 20 },
-				note = "Plans: Derotain quest, 60 Thorium Bar. Green by now, so expect extra crafts." },
+				note = "Plans: Derotain Mudsipper's Imperial Plate Bracer quest (level 50), 20 Thorium Bar." },
+			-- 270-300: three ways in the guide. Radiant (world-drop plans) is usually the cheapest.
+			{ lo = 270, hi = 290, crafts = 20, recipe = "Imperial Plate Boots", choice = "finish", option = "imperial",
+				uses = { [THORIUM_BAR] = 680, [STAR_RUBY] = 20, [AQUAMARINE] = 20 },
+				note = "Plans: Derotain quest. The boots and leggings quests take 100 Thorium Bar together." },
+			{ lo = 290, hi = 300, crafts = 10, recipe = "Imperial Plate Leggings", choice = "finish", option = "imperial",
+				uses = { [THORIUM_BAR] = 440, [STAR_RUBY] = 20 }, note = "Plans: Derotain quest." },
+			{ lo = 270, hi = 290, crafts = 22, recipe = "Radiant Boots", choice = "finish", option = "radiant",
+				uses = { [THORIUM_BAR] = 308, [HEART_OF_FIRE] = 88 }, note = "Plans: world drop, check the AH. Usually the cheapest way to 300." },
+			{ lo = 290, hi = 300, crafts = 10, recipe = "Radiant Leggings", choice = "finish", option = "radiant",
+				uses = { [THORIUM_BAR] = 200, [HEART_OF_FIRE] = 40 }, note = "Plans: world drop, check the AH." },
+			{ lo = 270, hi = 275, crafts = 11, recipe = "Imperial Plate Bracers", choice = "finish", option = "thorium",
+				uses = { [THORIUM_BAR] = 220, [STAR_RUBY] = 11 }, note = "Thorium Leggings are learned at 275." },
+			{ lo = 275, hi = 300, crafts = 27, recipe = "Thorium Leggings", choice = "finish", option = "thorium",
+				uses = { [THORIUM_BAR] = 702, [RED_POWER_CRYSTAL] = 108 }, note = "Plans: world drop, check the AH." },
 		},
 	},
 	{
@@ -442,7 +503,7 @@ ns.GUIDES = {
 			{ lo = 125, hi = 155, recipe = "Mine Iron",
 				zones = { Horde = "Thousand Needles (about level 30), Arathi Highlands (higher, or mounted), Desolace",
 					Alliance = "Thousand Needles (about level 30), Arathi Highlands (higher, or mounted), Desolace" },
-				note = "Smelt Iron rarely gives a point after 135. Beta cap was 30, so Arathi and Desolace weren't tested." },
+				note = "Smelt Iron (about 20 ore) rarely gives a point after 135." },
 			{ lo = 155, hi = 170, crafts = 22, recipe = "Smelt Gold", uses = { [GOLD_ORE] = 22 }, makes = { [GOLD_BAR] = 22 },
 				note = "Learn Smelt Gold at 155. A point every smelt to 170, and about 22 ore reaches 175." },
 			{ lo = 170, hi = 175, recipe = "Mine Iron and Gold",
@@ -460,8 +521,8 @@ ns.GUIDES = {
 }
 
 -- Panel-only guides ------------------------------------------------------
--- Cooking and First Aid (added 2026-11-20 from the Forever pages). They show
--- on the guide panel when their window is open, but nothing here is routed
+-- Cooking, First Aid and Fishing (added 2026-11-20 from the Forever pages). They
+-- show on the guide panel when their window is open, but nothing here is routed
 -- between alts: the cloth and herbs keep going where the guides above send
 -- them. First Aid in Forever also makes healing potions.
 
@@ -535,16 +596,16 @@ ns.PANEL_GUIDES = {
 			{ lo = 100, hi = 130, crafts = 30, recipe = "Bristle Whisker Catfish", uses = { [RAW_CATFISH] = 30 },
 				note = { Horde = "Recipe: Derak Nightfall (Hillsbrad), Naal or Sewa Mistrunner (Thunder Bluff), Ronald Burch (Undercity), Kilxx (the Barrens).",
 					Alliance = "Recipe: Lindea Rabonne (Hillsbrad), Catherine Leland (Stormwind). Or 35 Cooked Crab Claw (Kendor Kabonka, Stormwind)." } },
-			{ lo = 130, hi = 150, crafts = 25, recipe = "Bristle Whisker Catfish", choice = "cook130", option = "catfish",
-				uses = { [RAW_CATFISH] = 25 } },
+			{ lo = 130, hi = 150, crafts = 23, recipe = "Bristle Whisker Catfish", choice = "cook130", option = "catfish",
+				uses = { [RAW_CATFISH] = 23 }, note = "The guide's route: 53 catfish in all from 100 to 150." },
 			{ lo = 130, hi = 150, crafts = 25, recipe = "Goblin Deviled Clams", choice = "cook130", option = "clams",
 				uses = { [TANGY_CLAM] = 25, [HOT_SPICES] = 25 }, note = "Taught by the trainer. " .. SPICES },
 			{ lo = 130, hi = 150, crafts = 20, recipe = "Curiously Tasty Omelet", choice = "cook130", option = "omelet",
 				uses = { [RAPTOR_EGG] = 20, [HOT_SPICES] = 20 },
 				note = { Horde = "Recipe: Keena (Arathi Highlands). " .. SPICES, Alliance = "Recipe: Kendor Kabonka (Stormwind). " .. SPICES } },
 
-			{ lo = 150, hi = 175, crafts = 30, recipe = "Goblin Deviled Clams", choice = "cook150", option = "clams",
-				uses = { [TANGY_CLAM] = 30, [HOT_SPICES] = 30 }, note = "Taught by the trainer. You need the Expert Cookbook to pass 150." },
+			{ lo = 150, hi = 175, crafts = 28, recipe = "Goblin Deviled Clams", choice = "cook150", option = "clams",
+				uses = { [TANGY_CLAM] = 28, [HOT_SPICES] = 28 }, note = "Taught by the trainer. You need the Expert Cookbook to pass 150." },
 			{ lo = 150, hi = 175, crafts = 30, recipe = "Curiously Tasty Omelet", choice = "cook150", option = "omelet",
 				uses = { [RAPTOR_EGG] = 30, [HOT_SPICES] = 30 },
 				note = { Horde = "Recipe: Keena (Arathi Highlands). You need the Expert Cookbook to pass 150.",
@@ -552,8 +613,8 @@ ns.PANEL_GUIDES = {
 
 			{ lo = 175, hi = 225, crafts = 55, recipe = "Roast Raptor", choice = "cook175", option = "raptor",
 				uses = { [RAPTOR_FLESH] = 55, [HOT_SPICES] = 55 },
-				note = { Horde = "Usually the cheapest. Recipe: Keena (Arathi Highlands), Ogg'marr (Dustwallow Marsh).",
-					Alliance = "Usually the cheapest. Recipe: Hammon Karwn (Arathi Highlands)." } },
+				note = { Horde = "Usually the cheapest. Recipe (bind on pickup): Keena (Arathi Highlands), Ogg'marr (Dustwallow Marsh), Nerrist (Stranglethorn).",
+					Alliance = "Usually the cheapest. Recipe (bind on pickup): Hammon Karwn (Arathi Highlands), Helenia Olden (Dustwallow Marsh)." } },
 			{ lo = 175, hi = 225, crafts = 55, recipe = "Mithril Headed Trout", choice = "cook175", option = "trout",
 				uses = { [RAW_MITHRIL_TROUT] = 55 },
 				note = { Horde = "Recipe: Wik'Tar (Ashenvale), Shankys (Orgrimmar), Kelsey Yance (Stranglethorn), Lizbeth Cromwell (Undercity), Wulan (Desolace).",
@@ -575,6 +636,7 @@ ns.PANEL_GUIDES = {
 		choices = {
 			aid1  = { "bandages", "potions", label = "1-75" },
 			aid90 = { "bandages", "potions", label = "90-150" },
+			aid260 = { "bandages", "potions", label = "260-300" },
 		},
 		mats = {},
 		madeFrom = {},
@@ -586,8 +648,8 @@ ns.PANEL_GUIDES = {
 				Horde = "Buy Expert First Aid - Under Wraps from Balai Lok'Wein (Dustwallow Marsh). Buy the Heavy Silk Bandage and Mageweave Bandage manuals too.",
 				Alliance = "Buy Expert First Aid - Under Wraps from Deneb Walker (Arathi Highlands). Buy the Heavy Silk Bandage and Mageweave Bandage manuals too." } },
 			{ name = "Artisan", skill = 225, level = 35, max = 300, trainers = {
-				Horde = "Quest Triage, Doctor Gregory Victor (Hammerfall, Arathi Highlands). Bring about 90 Mageweave Cloth and 20 Runecloth.",
-				Alliance = "Quest Triage, Doctor Gustaf VanHowzen (Theramore, Dustwallow Marsh). Bring about 90 Mageweave Cloth and 20 Runecloth." } },
+				Horde = "Quest Triage, Doctor Gregory Victor (Hammerfall, Arathi Highlands). Bring about 90 Mageweave Cloth and 70 Runecloth.",
+				Alliance = "Quest Triage, Doctor Gustaf VanHowzen (Theramore, Dustwallow Marsh). Bring about 90 Mageweave Cloth and 70 Runecloth." } },
 		},
 		steps = {
 			{ lo = 1,   hi = 40,  crafts = 50, recipe = "Linen Bandage", choice = "aid1", option = "bandages", uses = { [LINEN] = 50 } },
@@ -617,12 +679,52 @@ ns.PANEL_GUIDES = {
 				note = "Needs the Triage quest done (level 35)." },
 			{ lo = 240, hi = 260, crafts = 30, recipe = "Heavy Mageweave Bandage", uses = { [MAGEWEAVE] = 60 },
 				note = "Taught by the Triage doctor at 240." },
-			{ lo = 260, hi = 275, crafts = 20, recipe = "Runecloth Bandage", uses = { [RUNECLOTH] = 20 },
+			{ lo = 260, hi = 290, crafts = 44, recipe = "Runecloth Bandage", choice = "aid260", option = "bandages", uses = { [RUNECLOTH] = 44 },
 				note = "Taught by the Triage doctor at 260." },
-			{ lo = 275, hi = 300, crafts = 30, recipe = "Major Healing Potion",
+			{ lo = 290, hi = 300, crafts = 12, recipe = "Heavy Runecloth Bandage", choice = "aid260", option = "bandages", uses = { [RUNECLOTH] = 24 },
+				note = "Taught by the Triage doctor at 290." },
+			{ lo = 260, hi = 275, crafts = 20, recipe = "Runecloth Bandage", choice = "aid260", option = "potions", uses = { [RUNECLOTH] = 20 },
+				note = "Taught by the Triage doctor at 260." },
+			{ lo = 275, hi = 300, crafts = 30, recipe = "Major Healing Potion", choice = "aid260", option = "potions",
 				uses = { [GOLDEN_SANSAM] = 30, [SOOTHING_SPICES] = 90, [CRYSTAL_VIAL] = 30 },
-				note = { Horde = "Manual: Major Healing Potion: AH if under 8g, else Pexmit (Mount Hyjal, 8g), or Ortak Lomgok's quest A Rest Without Pain (Elderwild, Hyjal).",
-					Alliance = "Manual: Major Healing Potion: AH if under 8g, else Pexmit (Mount Hyjal, 8g)." } },
+				note = { Horde = "Potions you can sell or use, instead of the last bandages. Manual: Major Healing Potion: AH if under 8g, else Pexmit (Mount Hyjal, 8g), or Ortak Lomgok's quest A Rest Without Pain (Elderwild, Hyjal).",
+					Alliance = "Potions you can sell or use, instead of the last bandages. Manual: Major Healing Potion: AH if under 8g, else Pexmit (Mount Hyjal, 8g)." } },
+		},
+	},
+	{
+		-- Where to fish, like Mining: no crafts, nothing to buy but lures.
+		key = "fishing", name = "Fishing", skillLine = 356, top = 300,
+		choices = {},
+		mats = {},
+		madeFrom = {},
+		ranks = {
+			{ name = "Journeyman", skill = 50, level = 10, max = 150, trainers = {
+				Horde = "Any Fishing trainer: Lumak (Orgrimmar), Armand Cromwell (Undercity), Kah Mistrunner (Thunder Bluff), Lau'Tiki (Sen'jin Village), Uthan Stillwater (Bloodhoof Village), Clyde Kellen (east of Brill)",
+				Alliance = "Any Fishing trainer: Arnold Leland (Stormwind), Grimnur Stonebrand (Ironforge), Astaia (Darnassus), Lee Brown (east of Goldshire), Paxton Ganter (Iceflow Lake), Androl Oakhand (Rut'theran Village)" } },
+			{ name = "Expert", skill = 125, level = 20, max = 225, trainers = {
+				Horde = "Buy Expert Fishing - The Bass and You from Old Man Heming (Booty Bay, bottom of the middle of town), or on the AH. Buy a stack of Bright Baubles from him too.",
+				Alliance = "Buy Expert Fishing - The Bass and You from Old Man Heming (Booty Bay, bottom of the middle of town), or on the AH. Buy a stack of Bright Baubles from him too." } },
+			{ name = "Artisan", skill = 225, level = 35, max = 300, trainers = {
+				Horde = "Quest Nat Pagle, Angler Extreme: Nat Pagle (Tidefury Cove, Dustwallow Marsh). Catch Feralas Ahi (Feralas, use Bright Baubles), Misty Reed Mahi Mahi (Swamp of Sorrows), Sar'theris Striker (Desolace) and Savage Coast Blue Sailfin (Stranglethorn).",
+				Alliance = "Quest Nat Pagle, Angler Extreme: Nat Pagle (Tidefury Cove, Dustwallow Marsh). Catch Feralas Ahi (Feralas, use Bright Baubles), Misty Reed Mahi Mahi (Swamp of Sorrows), Sar'theris Striker (Desolace) and Savage Coast Blue Sailfin (Stranglethorn)." } },
+		},
+		steps = {
+			{ lo = 1,   hi = 75,  recipe = "Fish a starting zone",
+				zones = { Horde = "Durotar, Mulgore, Tirisfal Glades or Zephras Isle: any lake, pond or river (not inside a capital)",
+					Alliance = "Elwynn Forest, Dun Morogh, Teldrassil or Zephras Isle: any lake, pond or river (not inside a capital)" },
+				note = "Fishing Pole and Shiny Baubles: Fishing Supply or Trade Supply vendor, next to the trainer in capitals. Train Journeyman at 50 or you stop at 75." },
+			{ lo = 75,  hi = 150, recipe = "Fish a capital city",
+				zones = { Horde = "Orgrimmar, Undercity or Thunder Bluff. Also the Barrens, Silverpine Forest",
+					Alliance = "Stormwind or Darnassus. Also Ironforge, Loch Modan, Westfall, Darkshore" },
+				note = "Fish getting away? Use Nightcrawlers (Fishing Supply vendor, needs Fishing 50). Get the Expert book at 125." },
+			{ lo = 150, hi = 225, recipe = "Fish Dustwallow Marsh",
+				zones = { Horde = "Dustwallow Marsh (best). Also Alterac Mountains, Arathi Highlands, Desolace, Stranglethorn Vale, Swamp of Sorrows, Thousand Needles",
+					Alliance = "Dustwallow Marsh (best). Also Alterac Mountains, Arathi Highlands, Desolace, Stranglethorn Vale, Swamp of Sorrows, Thousand Needles" },
+				note = "Use Bright Baubles (Old Man Heming, Booty Bay). Nat Pagle's Artisan quest is here at 225, level 35." },
+			{ lo = 225, hi = 300, recipe = "Fish the high zones",
+				zones = { Horde = "Felwood, Feralas, the Hinterlands, Tanaris, Un'Goro Crater or Western Plaguelands",
+					Alliance = "Felwood, Feralas, the Hinterlands, Tanaris, Un'Goro Crater or Western Plaguelands" },
+				note = "Needs the Nat Pagle quest done. Bright Baubles are a must in these zones." },
 		},
 	},
 }
@@ -633,7 +735,7 @@ for _, g in ipairs(ns.PANEL_GUIDES) do table.insert(ns.ALL_GUIDES, g) end
 
 -- Gathered mats no guide uses. They always go to the surplus (AH) alt.
 ns.EXTRA_MATS = {
-	2452, 2453, 3355, 3369, 3818, 3819, 3821, 4625, 8836, 8845, 8846,
+	2452, 2453, 3355, 3369, 3818, 3819, 3821, 8836, 8845, 8846,
 	13463, 13464, 13465, 13466, 13467, 13468,  -- herbs
 	8169, 8170, 8171,                          -- Thick Hide, Rugged Leather, Rugged Hide
 	7911, 10620, 11370, 7909, 7910, 3864, 1529, 1705,  -- Truesilver/Thorium/Dark Iron Ore, gems
@@ -681,6 +783,7 @@ local NAMES = {
 	[SILKEN_THREAD] = "Silken Thread", [HEAVY_SILKEN_THREAD] = "Heavy Silken Thread",
 	[GRAY_DYE] = "Gray Dye", [RED_DYE] = "Red Dye", [GREEN_DYE] = "Green Dye", [MOSS_AGATE] = "Moss Agate",
 	[IRON_BUCKLE] = "Iron Buckle", [MAPLE_SEED] = "Maple Seed", [STRANGLETHORN_SEED] = "Stranglethorn Seed",
+	[BLUE_DYE] = "Blue Dye", [SIMPLE_WOOD] = "Simple Wood", [HEART_OF_FIRE] = "Heart of Fire", [RED_POWER_CRYSTAL] = "Red Power Crystal",
 	[WEAK_FLUX] = "Weak Flux", [STRONG_FLUX] = "Strong Flux", [COAL] = "Coal",
 	[RAW_SMALLFISH] = "Raw Brilliant Smallfish", [RAW_MACKEREL] = "Raw Slitherskin Mackerel",
 	[WOLF_MEAT] = "Stringy Wolf Meat", [BOAR_MEAT] = "Chunk of Boar Meat",
