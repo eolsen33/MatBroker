@@ -207,6 +207,7 @@ local HELP = {
 	"/mb  - open the window",
 	"/mb scan  - scan mat prices (Auction House must be open)",
 	"/mb deals  - search the AH for greens worth buying to DE",
+	"/mb de  - what your own disenchants have given you on average, next to AH and vendor price; /mb de chat, /mb de reset <item>|all",
 	"/mb set <mat or link> <price>  - set a price by hand, e.g. /mb set strange dust 25s",
 	"/mb clear <mat or link>  - remove a hand-set price",
 	"/mb margin <percent>  - profit you want on top of the buy price (now %g%%)",
@@ -235,6 +236,7 @@ local HELP = {
 	"/mb minimap  - hide or show the minimap button",
 	"/mb farm  - start or stop recording what you loot and what it sells for (greys at vendor price); /mb farm list for past sessions",
 	"/mb fish  - fishing tracker totals, this outing and lifetime (the box shows while a fishing pole is equipped); /mb fish box, /mb fish show, /mb fish reset",
+	"/mb ching  - the cha-ching sound and the amount over your head when you mine, herb, skin or disenchant, or loot anything worth more than a gold; /mb ching sound, /mb ching text, /mb ching loot, /mb ching test",
 }
 
 SLASH_MATBROKER1 = "/mb"
@@ -249,6 +251,8 @@ SlashCmdList.MATBROKER = function(msg)
 		ns.ScanMats()
 	elseif cmd == "deals" then
 		ns.FindDeals()
+	elseif cmd == "de" or cmd == "disenchant" then
+		ns.DECommand(rest)
 	elseif cmd == "set" then
 		-- price is the last word; everything before it is the mat
 		local matText, priceText = rest:match("^(.-)%s+(%S+)$")
@@ -311,6 +315,8 @@ SlashCmdList.MATBROKER = function(msg)
 		ns.FarmCommand(rest)
 	elseif cmd == "fish" or cmd == "fishing" then
 		ns.FishCommand(rest)
+	elseif cmd == "ching" then
+		ns.ChingCommand(rest)
 	elseif cmd == "minimap" then
 		ns.ToggleMinimapButton()
 	elseif cmd == "ids" then
@@ -343,9 +349,9 @@ SlashCmdList.MATBROKER = function(msg)
 		ns.Print("tooltip lines", ns.db.tooltip and "on" or "off")
 	else
 		for i, line in ipairs(HELP) do
-			if i == 6 then line = line:format(ns.db.margin * 100)
-			elseif i == 7 then line = line:format(ns.db.ahCut * 100)
-			elseif i == 8 then line = line:format(ns.db.source) end
+			if i == 7 then line = line:format(ns.db.margin * 100)
+			elseif i == 8 then line = line:format(ns.db.ahCut * 100)
+			elseif i == 9 then line = line:format(ns.db.source) end
 			ns.Print(line)
 		end
 	end

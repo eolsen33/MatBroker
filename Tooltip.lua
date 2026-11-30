@@ -48,32 +48,34 @@ local function addMatLines(tooltip, id)
 	tooltip:AddDoubleLine(PURPLE .. "MatBroker|r", price and (ns.Money(price) .. GREY .. " (" .. source .. (t and (", " .. ns.Age(t)) or "") .. ")|r") or (GREY .. "no price yet|r"))
 end
 
+local function addSkillLine(tooltip, info)
+	local need, have = ns.SkillFor(info.ilvl or 0), ns.EnchantingSkill()
+	if have and need and have < need then
+		tooltip:AddLine(RED .. string.format("Needs Enchanting %d to disenchant (you have %d).", need, have) .. "|r")
+	end
+end
+
+-- Gear: your own disenchant results when there are any (Disenchant.lua),
+-- otherwise one estimate line from the vanilla tables.
 local function addItemLines(tooltip, link)
-	local info, bracket, value, maxBuy, rows, missing = ns.EvaluateItem(link)
+	local info, bracket, value, maxBuy, _, missing = ns.EvaluateItem(link)
+	if ns.AddDELines(tooltip, link) then
+		if info and bracket then addSkillLine(tooltip, info) end
+		return
+	end
 	if not bracket then return end
 
 	tooltip:AddLine(" ")
-	tooltip:AddLine(PURPLE .. "Disenchants into:|r")
-	for _, r in ipairs(rows) do
-		local qty = r.lo == r.hi and tostring(r.lo) or (r.lo .. "-" .. r.hi)
-		local left = string.format("  %s%g%%|r %s x%s", GREY, r.chance * 100, ns.MatName(r.id), qty)
-		tooltip:AddDoubleLine(left, r.price and ns.Money(r.price) or (GREY .. "no price|r"), 1, 1, 1, 1, 1, 1)
-	end
-
 	if value then
-		tooltip:AddDoubleLine("DE value (after AH cut)", ns.Money(value), 1, 1, 1, 1, 1, 1)
+		tooltip:AddDoubleLine(PURPLE .. "Disenchant|r estimate (none logged yet)", ns.Money(value), 1, 1, 1, 1, 1, 1)
 		tooltip:AddDoubleLine(GREEN .. string.format("Buy for up to (%g%% profit)", ns.db.margin * 100) .. "|r", ns.Money(maxBuy), 1, 1, 1, 1, 1, 1)
 		if info.sellPrice > value then
 			tooltip:AddLine(GREY .. "Vendor price " .. ns.Money(info.sellPrice) .. GREY .. " beats disenchanting.|r")
 		end
 	else
-		tooltip:AddLine(GREY .. "Missing prices for " .. #missing .. " mat(s). Scan the AH with /mb scan.|r")
+		tooltip:AddLine(PURPLE .. "Disenchant:|r " .. GREY .. "missing prices for " .. #missing .. " mat(s). Scan the AH with /mb scan.|r")
 	end
-
-	local need, have = ns.SkillFor(info.ilvl), ns.EnchantingSkill()
-	if have and need and have < need then
-		tooltip:AddLine(RED .. string.format("Needs Enchanting %d to disenchant (you have %d).", need, have) .. "|r")
-	end
+	addSkillLine(tooltip, info)
 end
 
 local function onItem(tooltip, data)

@@ -23,6 +23,10 @@ local COLUMNS = {
 		{ "Item", 200, "LEFT" }, { "ilvl", 35, "RIGHT" }, { "Price", 95, "RIGHT" },
 		{ "DE value", 95, "RIGHT" }, { "Profit", 95, "RIGHT" },
 	},
+	de = {
+		{ "Disenchanted", 210, "LEFT" }, { "Avg DE value", 90, "RIGHT" }, { "AH price", 85, "RIGHT" },
+		{ "Vendor", 75, "RIGHT" }, { "Buy to DE", 90, "RIGHT" },
+	},
 	farm = {
 		{ "Looted", 200, "LEFT" }, { "Qty", 40, "RIGHT" }, { "Sells for", 95, "RIGHT" },
 		{ "Total", 95, "RIGHT" }, { "Price from", 90, "RIGHT" },
@@ -195,6 +199,28 @@ local function fillAlts()
 	return list, true
 end
 
+local function fillDE()
+	local list = {}
+	for _, v in ipairs(ns.DEList()) do
+		local function cell(which, text) return v.best == which and (GREEN .. text .. "|r") or text end
+		local profit = ""
+		if v.buyProfit then
+			profit = v.buyProfit > 0 and (GREEN .. "+" .. ns.Money(v.buyProfit) .. "|r") or ("|cffff5555" .. ns.Money(v.buyProfit) .. "|r")
+		end
+		table.insert(list, {
+			icon = ns.MatIcon(v.id), link = v.link,
+			(v.link or ns.MatName(v.id)) .. GREY .. " x" .. v.rec.n .. "|r",
+			cell("de", ns.Money(v.value)), cell("ah", ns.Money(v.ah)),
+			cell("vendor", ns.Money(v.vendor)), profit,
+		})
+	end
+	if #list == 0 then
+		table.insert(list, { GREY .. "Nothing yet. Disenchant something and it shows up here.|r", "", "", "", "" })
+		return list, false
+	end
+	return list, true
+end
+
 local function fillFarm()
 	local list = {}
 	local s = ns.FarmView()
@@ -240,7 +266,7 @@ local function farmStatus()
 	return status, where
 end
 
-local FILL = { mats = fillMats, brackets = fillBrackets, alts = fillAlts, deals = fillDeals, farm = fillFarm }
+local FILL = { mats = fillMats, brackets = fillBrackets, alts = fillAlts, deals = fillDeals, de = fillDE, farm = fillFarm }
 
 function ns.Refresh()
 	if not frame or not frame:IsShown() then return end
@@ -279,6 +305,11 @@ function ns.Refresh()
 		frame.settings:SetText(where)
 		return
 	end
+	if activeTab == "de" then
+		frame.status:SetText(ns.status or (ns.ahOpen and "" or (GREY .. "Open the Auction House to scan.|r")))
+		frame.settings:SetText(GREY .. "Your own averages (x = times disenchanted). Green = best use of one you own. Buy to DE = DE value minus AH price.|r")
+		return
+	end
 	if activeTab == "alts" then
 		frame.status:SetText(GREY .. "Mailed = total you've sent that alt. Still needed = rest of the guide minus what it holds or has in the mail.|r")
 	else
@@ -308,11 +339,11 @@ local function build()
 	frame.title:SetPoint("TOP", 0, -5)
 	frame.title:SetText("MatBroker")
 
-	local tabs = { { "mats", "Mat prices" }, { "brackets", "Green DE values" }, { "deals", "Deals" }, { "alts", "Alt mats" }, { "farm", "Farming" } }
+	local tabs = { { "mats", "Mat prices" }, { "brackets", "DE values" }, { "de", "My DEs" }, { "deals", "Deals" }, { "alts", "Alt mats" }, { "farm", "Farming" } }
 	for i, t in ipairs(tabs) do
 		local b = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
-		b:SetSize(112, 22)
-		b:SetPoint("TOPLEFT", 12 + (i - 1) * 116, -30)
+		b:SetSize(93, 22)
+		b:SetPoint("TOPLEFT", 12 + (i - 1) * 96, -30)
 		b:SetText(t[2])
 		b:SetScript("OnClick", function() ns.ShowTab(t[1]) end)
 		tabButtons[t[1]] = b

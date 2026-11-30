@@ -409,6 +409,7 @@ ns.On("CHAT_MSG_LOOT", function(text)
 	local s = active()
 	if s then ns.FarmAdd(s, link, qty) end
 	if ns.FishLoot then ns.FishLoot(link, qty) end
+	if ns.GatherLoot then ns.GatherLoot(link, qty) end
 end)
 
 ns.On("CHAT_MSG_MONEY", function(text)

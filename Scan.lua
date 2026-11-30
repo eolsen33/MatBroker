@@ -152,7 +152,7 @@ function ns.ScanMats()
 		for _, m in ipairs(ns.MATS) do mats[#mats + 1] = m end
 		local queued = {}
 		for _, m in ipairs(mats) do queued[m.id] = true end
-		for _, ids in ipairs({ ns.CrateScanIDs(), ns.FarmScanIDs() }) do
+		for _, ids in ipairs({ ns.CrateScanIDs(), ns.FarmScanIDs(), ns.DEScanIDs() }) do
 			for _, id in ipairs(ids) do
 				if not queued[id] then queued[id] = true; mats[#mats + 1] = { id = id } end
 			end

@@ -103,6 +103,18 @@ function ns.BagCount(id)
 	return n
 end
 
+-- Every item in the bags: { [itemID] = how many }.
+function ns.BagTally()
+	local t = {}
+	for _, bag in ipairs(bagIDs()) do
+		for slot = 1, GetNumSlots(bag) or 0 do
+			local item, count = slotItem(bag, slot)
+			if item then t[item] = (t[item] or 0) + (count or 1) end
+		end
+	end
+	return t
+end
+
 function ns.BagItemByName(name)
 	name = name:lower()
 	for _, bag in ipairs(bagIDs()) do
