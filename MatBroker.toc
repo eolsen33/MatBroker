@@ -2,7 +2,7 @@
 ## Title: MatBroker
 ## Notes: Enchanting mat prices and DE values, a log of what your own disenchants give you on average, which alt your herbs, skins, cloth and ore go to, leveling guides for nine professions that follow your profession window, a farming recorder that prices your loot, and a fishing tracker.
 ## Author: Eric Olsen
-## Version: 1.5.0
+## Version: 1.5.1
 ## SavedVariables: MatBrokerDB
 ## OptionalDeps: Auctionator
 ## IconTexture: Interface\Icons\INV_Enchant_DustStrange
