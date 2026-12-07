@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Leveling guides for the crafter alts, from wow-professions.com's Forever
--- guides (synced to the pages' own text every Monday; last sync 2026-11-30;
+-- guides (synced to the pages' own text every Monday; last sync 2026-12-07;
 -- none of them carries a beta/untested note any more). `uses` lists everything a step consumes
 -- in total; only the mats in `mats` are routed between alts, the vendor
 -- items (vials, thread, flux, dye) just show on the guide panel.
@@ -104,7 +104,7 @@ ns.GUIDES = {
 			{ lo = 11,  hi = 56,  crafts = 45, recipe = "Elixir of Minor Defense", uses = { [SILVERLEAF] = 45, [PEACEBLOOM] = 45, [EMPTY_VIAL] = 45 } },
 			{ lo = 56,  hi = 70,  crafts = 15, recipe = "Minor Mana Potion", uses = { [MAGEROYAL] = 15, [PEACEBLOOM] = 15, [EMPTY_VIAL] = 15 } },
 			{ lo = 70,  hi = 90,  crafts = 23, recipe = "Elixir of Minor Fortitude", uses = { [EARTHROOT] = 46, [PEACEBLOOM] = 23, [EMPTY_VIAL] = 23 },
-				note = "Learn Journeyman first or you stop at 75." },
+				note = "Learn Journeyman first or you stop at 75. With Recipe: Rage Potion (limited supply: Hagrus in Orgrimmar, Ranik in Ratchet, Xandar Goodbeard in Loch Modan, or the AH), 20 Rage Potions work instead (20 Sharp Claw, 20 Briarthorn): orange to 90." },
 			{ lo = 90,  hi = 120, crafts = 30, recipe = "Elixir of Wisdom", uses = { [MAGEROYAL] = 30, [BRIARTHORN] = 60, [EMPTY_VIAL] = 30 } },
 			{ lo = 120, hi = 130, crafts = 10, recipe = "Lesser Mana Potion", uses = { [MAGEROYAL] = 10, [STRANGLEKELP] = 10, [EMPTY_VIAL] = 10 } },
 			{ lo = 130, hi = 150, crafts = 20, recipe = "Fire Oil", choice = "oil", option = "fireoil",
@@ -124,7 +124,7 @@ ns.GUIDES = {
 			-- Vitriol, 4 Purple Lotus, 4 Firebloom). It is for transmutes, not a leveling step,
 			-- so it is in the note here and not in `uses`.
 			{ lo = 225, hi = 235, crafts = 31, recipe = "Nature Protection Potion", uses = { [LIFEROOT] = 31, [STRANGLEKELP] = 31, [LEADED_VIAL] = 31 },
-				note = "Artisan first. Green for the last 5 points. For transmutes, make a Philosopher's Stone now or later (4 Iron Bar, 1 Black Vitriol, 4 Purple Lotus, 4 Firebloom; recipe: Alchemist Pestlezugg, Tanaris)." },
+				note = "Artisan first. Green for the last 5 points. For transmutes, make a Philosopher's Stone now or later (4 Iron Bar, 1 Black Vitriol, 4 Purple Lotus, 4 Firebloom; recipe: Alchemist Pestlezugg, Tanaris). With the stone and his Transmute: Iron to Gold and Mithril to Truesilver recipes you can level to 240 on transmutes instead: a point each, one of each an hour." },
 			{ lo = 235, hi = 250, crafts = 15, recipe = "Elixir of Greater Intellect",
 				uses = { [BLINDWEED] = 15, [KHADGARS_WHISKER] = 15, [CRYSTAL_VIAL] = 15 } },
 			{ lo = 250, hi = 260, crafts = 47, recipe = "Stonescale Oil", choice = "eel", option = "stonescale",
@@ -216,18 +216,21 @@ ns.GUIDES = {
 			{ lo = 205, hi = 235, crafts = 36, recipe = "Nightscape Pants", uses = { [THICK_LEATHER] = 504, [SILKEN_THREAD] = 144 },
 				note = "Only the Artisan trainers teach this one, not the Expert trainers. Learn Artisan there too, or you stop at 225. Nightscape Boots work too, but vendor for less." },
 			-- 235-300. Rugged Leather: 974 in all; Runecloth: 490.
-			{ lo = 235, hi = 265, crafts = 36, recipe = "Wicked Leather Gauntlets",
-				uses = { [RUGGED_LEATHER] = 288, [BLACK_DYE] = 36, [RUNE_THREAD] = 36 },
-				note = "Pattern: Werg Thickblade (Tirisfal Glades) or Leonard Porter (Western Plaguelands). Black Dye and Rune Thread: Tailoring/Leatherworking Supply vendor. Cheaper with one of these patterns (they vendor for more): Tooled Leather Boots from 240 (27, Orange Dye), Blue Suede Shoes instead of the gauntlets (36, Blue Dye for Black), Wicked Leather Headband from 255 (10)." },
+			-- The guide's pick is Blue Suede Shoes (pattern off the AH); its alternative, Wicked
+			-- Leather Gauntlets, takes the same leather with Black Dye for Blue, so it is in the note.
+			{ lo = 235, hi = 265, crafts = 36, recipe = "Blue Suede Shoes",
+				uses = { [RUGGED_LEATHER] = 288, [BLUE_DYE] = 36, [RUNE_THREAD] = 36 },
+				note = "Pattern: Blue Suede Shoes is on the AH, buy it if it's under 13g. Can't get it? 36 Wicked Leather Gauntlets instead (same leather, Black Dye for Blue; they vendor for a lot less): pattern from Werg Thickblade (Tirisfal Glades) or Leonard Porter (Western Plaguelands). Dye and Rune Thread: Tailoring/Leatherworking Supply vendor." },
 			{ lo = 265, hi = 300, crafts = 49, recipe = "Runic Leather Headband",
 				uses = { [RUGGED_LEATHER] = 686, [RUNECLOTH] = 490, [RUNE_THREAD] = 49 },
-				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). Yellow from 285, green from 295, so expect a few extra. Cheaper with the patterns: Tooled Leather Bracers from 270 (10 Rugged Leather, 1 Orange Dye each), Blue Suede Bracers from 275 (10 Rugged Leather, 1 Blue Dye each), Blue Suede Hats from 280 (they need another leatherworker's Sewing Machine)." },
+				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). Yellow from 285, green from 295, so expect a few extra. Cheaper with one of these patterns (most saving first): 36 Tooled Leather Bracers from 270 (10 Rugged Leather, 1 Orange Dye each), 27 Blue Suede Bracers from 275 (10 Rugged Leather, 1 Blue Dye each), 31 Blue Suede Shoulders 265-290 then 27 headbands, 7 Wicked Leather Belts from 295, 10 Wicked Leather Headbands 265-275 then 39 Runic. 20 Blue Suede Hats from 280 need a Sewing Machine placed by a 300 leatherworker." },
 		},
 	},
 	{
 		key = "tailoring", name = "Tailoring", skillLine = 197, top = 300,
-		-- No routes to pick: the guide's one alternative (Runecloth Belts for the
-		-- bags at 215) is in that step's note.
+		-- No routes to pick: the guide's alternatives (Runecloth Belts for the bags at 215,
+		-- Brightcloth Cloaks at 240, Gloves then Shoulders without the Cuffs pattern at 250)
+		-- are in those steps' notes.
 		choices = {},
 		-- Cloth drops for everyone, so every alt routes it here. Heavy and Rugged
 		-- Leather come from the Skinners (the Leatherworker gets first call: guide order decides).
@@ -280,14 +283,15 @@ ns.GUIDES = {
 				note = "Pattern: Qia (Everlook bank, Winterspring). With the Brightcloth Cloak pattern, 11 cloaks work too (44 bolts, 22 Gold Bar)." },
 			{ lo = 250, hi = 280, crafts = 39, recipe = "Runecloth Cuffs",
 				uses = { [BOLT_RUNECLOTH] = 195, [IRONWEB_SILK] = 39, [RUNE_THREAD] = 39 },
-				note = { Horde = "Pattern: Pexmit (Mount Hyjal), bind on pickup, or the quest Threading a Solution from Kal'tinzan (Elderwild, Hyjal). Yellow from 265, so expect a few extra crafts.",
-					Alliance = "Pattern: Pexmit (Mount Hyjal). Bind on pickup, buy it on this alt. Yellow from 265, so expect a few extra crafts." } },
+				note = { Horde = "Pattern: Pexmit (Mount Hyjal), bind on pickup, or the quest Threading a Solution from Kal'tinzan (Elderwild, Hyjal). Yellow from 265, so expect a few extra crafts. No Cuffs pattern? With the Runecloth Shoulders pattern (AH): 19 Runecloth Gloves to 260 (76 bolts, 76 Rugged Leather), then 21 Shoulders to 280 (147 bolts, 42 Ironweb Spider Silk, 84 Rugged Leather).",
+					Alliance = "Pattern: Pexmit (Mount Hyjal). Bind on pickup, buy it on this alt. Yellow from 265, so expect a few extra crafts. No Cuffs pattern? With the Runecloth Shoulders pattern (AH): 19 Runecloth Gloves to 260 (76 bolts, 76 Rugged Leather), then 21 Shoulders to 280 (147 bolts, 42 Ironweb Spider Silk, 84 Rugged Leather)." } },
 			-- 280-300 depends on the pattern you can get; the guide's first pick is the Shoulders
 			-- (world drop). Wizardweave Turban (rare) also reaches 300: 58 turbans, 348 bolts,
-			-- 232 Dream Dust, 58 Star Ruby. Runecloth Headband or more Cuffs only reach 290.
+			-- 232 Dream Dust, 58 Star Ruby. The page's Cenarion Circle recipes for 285-300 need a
+			-- Loom another tailor placed (a Loom takes Tailoring 300), so they are not listed.
 			{ lo = 280, hi = 300, crafts = 58, recipe = "Runecloth Shoulders",
 				uses = { [BOLT_RUNECLOTH] = 406, [IRONWEB_SILK] = 116, [RUGGED_LEATHER] = 232, [RUNE_THREAD] = 58 },
-				note = "Pattern: world drop, check the AH. 406 more bolts (2,030 Runecloth). No pattern? A Wizardweave Turban pattern reaches 300 too; Runecloth Headbands or more Cuffs stop at 290." },
+				note = "Pattern: world drop, check the AH. 406 more bolts (2,030 Runecloth). No pattern? A Wizardweave Turban pattern (rare, AH) reaches 300 too: 58 turbans, 348 bolts, 232 Dream Dust, 58 Star Ruby." },
 		},
 	},
 	{
@@ -382,7 +386,6 @@ ns.GUIDES = {
 	{
 		key = "blacksmithing", name = "Blacksmithing", skillLine = 164, top = 300,
 		choices = {
-			silver = { "silvered", "warhammer", label = "126-140" },
 			spurs = { "heavymithril", "spurs", label = "210-245" },
 			plans = { "imperial", "rapier", "hammer", "thoriumbracers", "thoriumbelt", label = "245-270" },
 			finish = { "imperial", "radiant", "thorium", label = "270-300" },
@@ -394,7 +397,7 @@ ns.GUIDES = {
 		-- Bars are smelted from ore (or bought), so shortfalls show as ore.
 		mats = { ROUGH_STONE, COARSE_STONE, HEAVY_STONE, SOLID_STONE, DENSE_STONE,
 			COPPER_ORE, TIN_ORE, SILVER_ORE, IRON_ORE, MITHRIL_ORE, THORIUM_ORE, TRUESILVER_ORE,
-			MEDIUM_LEATHER, HEAVY_LEATHER, THICK_LEATHER, RUGGED_LEATHER, MAGEWEAVE,
+			HEAVY_LEATHER, THICK_LEATHER, RUGGED_LEATHER, MAGEWEAVE,
 			CITRINE, STAR_RUBY, AQUAMARINE, SHADOWGEM, BLACK_PEARL },
 		madeFrom = {
 			[ROUGH_GS] = { ROUGH_STONE, 2 }, [COARSE_GS] = { COARSE_STONE, 2 },
@@ -422,13 +425,10 @@ ns.GUIDES = {
 			{ lo = 100, hi = 115, crafts = 30, recipe = "Heavy Grinding Stone", uses = { [HEAVY_STONE] = 90 }, makes = { [HEAVY_GS] = 30 },
 				note = "Keep all 30 for the Golden Scale Bracers at 185." },
 			{ lo = 115, hi = 126, crafts = 11, recipe = "Patterned Bronze Bracers", uses = { [BRONZE_BAR] = 55, [COARSE_GS] = 22 } },
-			{ lo = 126, hi = 136, crafts = 10, recipe = "Silvered Bronze Boots", choice = "silver", option = "silvered",
+			{ lo = 126, hi = 136, crafts = 10, recipe = "Silvered Bronze Boots",
 				uses = { [BRONZE_BAR] = 60, [SILVER_BAR] = 10, [COARSE_GS] = 20 } },
-			{ lo = 136, hi = 140, crafts = 4,  recipe = "Silvered Bronze Gauntlets", choice = "silver", option = "silvered",
+			{ lo = 136, hi = 140, crafts = 4,  recipe = "Silvered Bronze Gauntlets",
 				uses = { [BRONZE_BAR] = 32, [SILVER_BAR] = 4, [COARSE_GS] = 8 }, note = "Uses the last 8 Coarse Grinding Stones." },
-			{ lo = 126, hi = 140, crafts = 14, recipe = "Bronze Warhammer", choice = "silver", option = "warhammer",
-				uses = { [BRONZE_BAR] = 112, [STRONG_FLUX] = 14, [MEDIUM_LEATHER] = 14 },
-				note = "For when Silver Bars are dear. Strong Flux: Blacksmithing Supply vendor by the trainer in every capital." },
 			{ lo = 140, hi = 175, crafts = 40, recipe = "Green Iron Bracers", uses = { [IRON_BAR] = 240, [GREEN_DYE] = 40 },
 				note = "Only the Expert trainers teach this one. Learn Expert there too, or you stop at 150. Green Dye: Tamar (Orgrimmar) or Bombus Finespindle (Ironforge)." },
 			{ lo = 175, hi = 180, crafts = 8,  recipe = "Solid Grinding Stone", uses = { [SOLID_STONE] = 32 }, makes = { [SOLID_GS] = 8 },
@@ -482,21 +482,22 @@ ns.GUIDES = {
 			{ lo = 255, hi = 270, crafts = 17, recipe = "Imperial Plate Bracers", choice = "plans",
 				options = { "rapier", "hammer", "thoriumbracers", "thoriumbelt" },
 				uses = { [THORIUM_BAR] = 340, [STAR_RUBY] = 17 },
-				note = "Plans: Derotain Mudsipper's Imperial Plate Bracer quest (level 50), 20 Thorium Bar; do his A Blue Light Bargain first." },
-			-- 270-300: three ways in the guide. Radiant (world-drop plans) is usually the cheapest.
+				note = "Plans: Derotain Mudsipper's Imperial Plate Bracer quest (level 50), 20 Thorium Bar; do his A Blue Light Bargain first. Below 50? A world-drop plan off the AH costs about the same: 15 Thorium Boots (300 Thorium Bar, 120 Rugged Leather, 60 Green Power Crystal) or 15 Thorium Helms (360 Thorium Bar, 15 Star Ruby, 60 Yellow Power Crystal)." },
+			-- 270-300: three ways in the guide. Thorium Leggings (world-drop plans) are usually the
+			-- cheapest, then Radiant (two world-drop plans); Imperial Plate needs no AH plans.
 			{ lo = 270, hi = 290, crafts = 20, recipe = "Imperial Plate Boots", choice = "finish", option = "imperial",
 				uses = { [THORIUM_BAR] = 680, [STAR_RUBY] = 20, [AQUAMARINE] = 20 },
 				note = "Plans: Derotain quest. The boots and leggings quests take 100 Thorium Bar together." },
 			{ lo = 290, hi = 300, crafts = 10, recipe = "Imperial Plate Leggings", choice = "finish", option = "imperial",
 				uses = { [THORIUM_BAR] = 440, [STAR_RUBY] = 20 }, note = "Plans: Derotain quest." },
 			{ lo = 270, hi = 290, crafts = 22, recipe = "Radiant Boots", choice = "finish", option = "radiant",
-				uses = { [THORIUM_BAR] = 308, [HEART_OF_FIRE] = 88 }, note = "Plans: world drop, check the AH. Usually the cheapest way to 300." },
+				uses = { [THORIUM_BAR] = 308, [HEART_OF_FIRE] = 88 }, note = "Plans: world drop, check the AH (you need the Radiant Leggings plans too)." },
 			{ lo = 290, hi = 300, crafts = 10, recipe = "Radiant Leggings", choice = "finish", option = "radiant",
 				uses = { [THORIUM_BAR] = 200, [HEART_OF_FIRE] = 40 }, note = "Plans: world drop, check the AH." },
 			{ lo = 270, hi = 275, crafts = 11, recipe = "Imperial Plate Bracers", choice = "finish", option = "thorium",
 				uses = { [THORIUM_BAR] = 220, [STAR_RUBY] = 11 }, note = "Thorium Leggings are learned at 275, so stop there: most need 8 or fewer, 11 at most." },
 			{ lo = 275, hi = 300, crafts = 27, recipe = "Thorium Leggings", choice = "finish", option = "thorium",
-				uses = { [THORIUM_BAR] = 702, [RED_POWER_CRYSTAL] = 108 }, note = "Plans: world drop, check the AH." },
+				uses = { [THORIUM_BAR] = 702, [RED_POWER_CRYSTAL] = 108 }, note = "Plans: world drop, check the AH. Usually the cheapest way to 300." },
 		},
 	},
 	{
@@ -538,8 +539,8 @@ ns.GUIDES = {
 			{ lo = 245, hi = 275, recipe = "Mine Mithril, Truesilver and Small Thorium",
 				zones = { Horde = "Un'Goro Crater, Blasted Lands, Felwood", Alliance = "Un'Goro Crater, Felwood, Blasted Lands (not inside the Garrison Armory)" } },
 			{ lo = 275, hi = 300, recipe = "Mine Thorium and Rich Thorium",
-				zones = { Horde = "Un'Goro Crater, Eastern Plaguelands, Winterspring, Burning Steppes",
-					Alliance = "Un'Goro Crater, Eastern Plaguelands, Winterspring, Burning Steppes" } },
+				zones = { Horde = "Un'Goro Crater, Eastern Plaguelands, Winterspring, Darkwhisper Gorge (Winterspring, elites), Burning Steppes",
+					Alliance = "Un'Goro Crater, Eastern Plaguelands, Winterspring, Darkwhisper Gorge (Winterspring, elites), Burning Steppes" } },
 		},
 	},
 }
@@ -584,7 +585,7 @@ ns.PANEL_GUIDES = {
 				Alliance = "Buy the Expert Cookbook from Shandrina (Mystral Lake, Ashenvale)" } },
 			{ name = "Artisan", skill = 225, level = 35, max = 300, trainers = {
 				Horde = "Quest Clamlette Surprise, Dirge Quikcleave (Gadgetzan). Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss (Innkeeper Abeqwa, Freewind Post). Buy the Spotted Yellowtail and Nightfin Soup recipes from Gikkix (Steamwheedle Port) while you're in Tanaris.",
-				Alliance = "Quest Clamlette Surprise, Dirge Quikcleave (Gadgetzan). Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss (Ben Trias, Stormwind). Buy the Spotted Yellowtail and Nightfin Soup recipes from Gikkix (Steamwheedle Port) while you're in Tanaris." } },
+				Alliance = "Quest Clamlette Surprise, Dirge Quikcleave (Gadgetzan). Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss (Ben Trias, Stormwind, or Dwane Wertle, Dustwallow Marsh). Buy the Spotted Yellowtail and Nightfin Soup recipes from Gikkix (Steamwheedle Port) while you're in Tanaris." } },
 		},
 		steps = {
 			{ lo = 1,   hi = 50,  crafts = 55, recipe = "Brilliant Smallfish", choice = "cook1", option = "smallfish",
@@ -652,7 +653,7 @@ ns.PANEL_GUIDES = {
 			{ lo = 225, hi = 285, crafts = 72, recipe = "Filet of Redgill", choice = "cook225", option = "redgill",
 				uses = { [RAW_REDGILL] = 72 }, note = "Recipe: Kelsey Yance (Booty Bay). Buy whichever fish is cheaper." },
 			{ lo = 285, hi = 300, crafts = 18, recipe = "Nightfin Soup", uses = { [RAW_NIGHTFIN] = 18, [SPRING_WATER] = 18 },
-				note = "Recipe: Gikkix (Steamwheedle Port, Tanaris). Water is vendor-bought." },
+				note = "Recipe: Gikkix (Steamwheedle Port, Tanaris). Water is vendor-bought. Fished your own Raw Redgill? About 69 more Filet of Redgill work instead of the soup." },
 		},
 	},
 	{
