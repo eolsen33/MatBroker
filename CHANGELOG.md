@@ -1,3 +1,15 @@
+# MatBroker 1.5.2: guide sync
+
+Weekly re-sync with the wow-professions.com Forever leveling guides (covers 1.5.1 and 1.5.2).
+
+- **Leatherworking 235-265** is now Blue Suede Shoes, with Wicked Leather Gauntlets as the fallback in the note.
+- **Blacksmithing 126-140** follows the guide's Silvered Bronze Boots and Gauntlets; the Bronze Warhammer route is gone, so there is no pick to make there any more.
+- **Blacksmithing 270-300** notes now name Thorium Leggings as the usual cheapest finish, and 255-270 lists the below-level-50 alternatives.
+- **Tailoring 250-300**, **Leatherworking 265-300**, **Alchemy**, **Mining** and **Cooking** notes carry the guides' newer alternatives.
+- Blacksmithing and Enchanting routes and totals re-checked against each guide's shopping list.
+
+---
+
 # MatBroker 1.5.0: Cents and Sensibility
 
 This one makes cents. Literally, out loud, every time you loot.
