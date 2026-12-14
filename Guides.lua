@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Leveling guides for the crafter alts, from wow-professions.com's Forever
--- guides (synced to the pages' own text every Monday; last sync 2026-12-07;
+-- guides (synced to the pages' own text every Monday; last sync 2026-12-14;
 -- none of them carries a beta/untested note any more). `uses` lists everything a step consumes
 -- in total; only the mats in `mats` are routed between alts, the vendor
 -- items (vials, thread, flux, dye) just show on the guide panel.
@@ -29,7 +29,7 @@ local PEACEBLOOM, SILVERLEAF, MAGEROYAL, EARTHROOT, BRIARTHORN = 2447, 765, 785,
 local STRANGLEKELP, KINGSBLOOD, LIFEROOT, ARTHAS_TEARS = 3820, 3356, 3357, 8836
 local SUNGRASS, BLINDWEED, FIREFIN, PURPLE_LOTUS = 8838, 8839, 6359, 8831
 local FIRE_OIL, ELIXIR_WISDOM = 6371, 3383
-local KHADGARS_WHISKER, FIREBLOOM = 3358, 4625
+local KHADGARS_WHISKER, FIREBLOOM, GOLDTHORN = 3358, 4625, 3821
 local STONESCALE_EEL, STONESCALE_OIL = 13422, 13423 -- eel is fished; 1 eel makes 2 oil
 
 -- Leather
@@ -89,7 +89,7 @@ ns.GUIDES = {
 			eel = { "stonescale", "manapot", label = "250-300" },
 		},
 		mats = { PEACEBLOOM, SILVERLEAF, MAGEROYAL, EARTHROOT, BRIARTHORN, STRANGLEKELP, FIREFIN,
-			KINGSBLOOD, LIFEROOT, KHADGARS_WHISKER, SUNGRASS, BLINDWEED, STONESCALE_EEL },
+			KINGSBLOOD, LIFEROOT, KHADGARS_WHISKER, SUNGRASS, GOLDTHORN, BLINDWEED, STONESCALE_EEL },
 		madeFrom = { [FIRE_OIL] = { FIREFIN, 1 }, [STONESCALE_OIL] = { STONESCALE_EEL, 0.5 } }, -- 1 eel = 2 oil
 		ranks = ranks(
 			{ Horde = "Yelmak (Orgrimmar), Doctor Marsh (Undercity), Bena Winterhoof (Thunder Bluff)",
@@ -125,21 +125,26 @@ ns.GUIDES = {
 			-- so it is in the note here and not in `uses`.
 			{ lo = 225, hi = 235, crafts = 31, recipe = "Nature Protection Potion", uses = { [LIFEROOT] = 31, [STRANGLEKELP] = 31, [LEADED_VIAL] = 31 },
 				note = "Artisan first. Green for the last 5 points. For transmutes, make a Philosopher's Stone now or later (4 Iron Bar, 1 Black Vitriol, 4 Purple Lotus, 4 Firebloom; recipe: Alchemist Pestlezugg, Tanaris). With the stone and his Transmute: Iron to Gold and Mithril to Truesilver recipes you can level to 240 on transmutes instead: a point each, one of each an hour." },
-			{ lo = 235, hi = 250, crafts = 15, recipe = "Elixir of Greater Intellect",
-				uses = { [BLINDWEED] = 15, [KHADGARS_WHISKER] = 15, [CRYSTAL_VIAL] = 15 } },
+			{ lo = 235, hi = 240, crafts = 5,  recipe = "Elixir of Greater Intellect",
+				uses = { [BLINDWEED] = 5, [KHADGARS_WHISKER] = 5, [CRYSTAL_VIAL] = 5 },
+				note = "Only the Artisan trainers teach this one, not the Expert trainers. They teach every recipe from here to 265." },
+			{ lo = 240, hi = 250, crafts = 10, recipe = "Elixir of Greater Agility",
+				uses = { [SUNGRASS] = 10, [GOLDTHORN] = 10, [CRYSTAL_VIAL] = 10 } },
 			{ lo = 250, hi = 260, crafts = 47, recipe = "Stonescale Oil", choice = "eel", option = "stonescale",
 				uses = { [STONESCALE_EEL] = 47, [LEADED_VIAL] = 47 }, makes = { [STONESCALE_OIL] = 94 },
 				note = "2 oils per craft. Keep them: the elixirs at 265 use 88." },
-			{ lo = 260, hi = 265, crafts = 12, recipe = "Elixir of Greater Intellect", choice = "eel", option = "stonescale",
-				uses = { [BLINDWEED] = 12, [KHADGARS_WHISKER] = 12, [CRYSTAL_VIAL] = 12 } },
+			{ lo = 260, hi = 265, crafts = 9,  recipe = "Elixir of Greater Agility", choice = "eel", option = "stonescale",
+				uses = { [SUNGRASS] = 9, [GOLDTHORN] = 9, [CRYSTAL_VIAL] = 9 } },
 			{ lo = 250, hi = 265, crafts = 21, recipe = "Elixir of Greater Intellect", choice = "eel", option = "manapot",
 				uses = { [BLINDWEED] = 21, [KHADGARS_WHISKER] = 21, [CRYSTAL_VIAL] = 21 },
 				note = "For when Stonescale Eel is dear. About 21 gets you to 265." },
-			-- The guide's step text says "Elixir of Greater Defense", but its link, mats and
-			-- vendor recipe are all Elixir of Superior Defense (spell 17554).
-			{ lo = 265, hi = 300, crafts = 44, recipe = "Elixir of Superior Defense", choice = "eel", option = "stonescale",
+			-- The vendor item is "Recipe: Elixir of Superior Defense" (13478), but the guide says
+			-- it teaches the Elixir of Greater Defense in Forever (spell 17554; "probably a bug"),
+			-- and the panel finds a recipe by its name in the trade window, so that name is used.
+			-- The Greater Stoneshield Potion alternative (280-300) is in the note, not the totals.
+			{ lo = 265, hi = 300, crafts = 44, recipe = "Elixir of Greater Defense", choice = "eel", option = "stonescale",
 				uses = { [STONESCALE_OIL] = 88, [SUNGRASS] = 44, [CRYSTAL_VIAL] = 44 },
-				note = "Uses the Stonescale Oil you kept. Yellow from 280, so expect a few extra. Recipe: Kor'geld (Orgrimmar) or Soolie Berryfizz (Ironforge)." },
+				note = "Uses the Stonescale Oil you kept. Yellow from 280, so expect a few extra. Buy Recipe: Elixir of Superior Defense from Kor'geld (Orgrimmar) or Soolie Berryfizz (Ironforge): the recipe has a different name, but it teaches this elixir. With Recipe: Greater Stoneshield Potion (AH) you save 29 Sungrass: 15 elixirs to 280, then 21 Greater Stoneshield Potions (63 Stonescale Oil, 21 Thorium Ore, 21 Crystal Vial)." },
 			{ lo = 265, hi = 300, crafts = 55, recipe = "Superior Mana Potion", choice = "eel", option = "manapot",
 				uses = { [SUNGRASS] = 110, [BLINDWEED] = 110, [CRYSTAL_VIAL] = 55 },
 				note = "Recipe: Algernon (Undercity) or Ulthir (Darnassus)." },
@@ -223,12 +228,12 @@ ns.GUIDES = {
 				note = "Pattern: Blue Suede Shoes is on the AH, buy it if it's under 13g. Can't get it? 36 Wicked Leather Gauntlets instead (same leather, Black Dye for Blue; they vendor for a lot less): pattern from Werg Thickblade (Tirisfal Glades) or Leonard Porter (Western Plaguelands). Dye and Rune Thread: Tailoring/Leatherworking Supply vendor." },
 			{ lo = 265, hi = 300, crafts = 49, recipe = "Runic Leather Headband",
 				uses = { [RUGGED_LEATHER] = 686, [RUNECLOTH] = 490, [RUNE_THREAD] = 49 },
-				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). Yellow from 285, green from 295, so expect a few extra. Cheaper with one of these patterns (most saving first): 36 Tooled Leather Bracers from 270 (10 Rugged Leather, 1 Orange Dye each), 27 Blue Suede Bracers from 275 (10 Rugged Leather, 1 Blue Dye each), 31 Blue Suede Shoulders 265-290 then 27 headbands, 7 Wicked Leather Belts from 295, 10 Wicked Leather Headbands 265-275 then 39 Runic. 20 Blue Suede Hats from 280 need a Sewing Machine placed by a 300 leatherworker." },
+				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). Yellow from 285, green from 295, so expect a few extra. Cheaper with one of these patterns off the AH (most saving first): Tribal only, 49 Chimeric Vests 265-300 (490 Rugged Leather, 490 Chimera Leather) if Chimera Leather is under half the price of Rugged; 5 headbands then 36 Tooled Leather Bracers from 270 (430 Rugged Leather, 50 Runecloth, 36 Orange Dye in all); 10 headbands then 27 Blue Suede Bracers from 275 (410 Rugged Leather, 100 Runecloth, 27 Blue Dye); 31 Blue Suede Shoulders 265-290 then 27 headbands (688 Rugged Leather, 270 Runecloth, 62 Blue Dye). 15 headbands then 20 Blue Suede Hats from 280 (530 Rugged Leather, 150 Runecloth, 80 Blue Dye) need a Sewing Machine placed by a 300 leatherworker." },
 		},
 	},
 	{
 		key = "tailoring", name = "Tailoring", skillLine = 197, top = 300,
-		-- No routes to pick: the guide's alternatives (Runecloth Belts for the bags at 215,
+		-- No routes to pick: the guide's alternatives (Azure Silk Cloaks at 150, Runecloth Belts for the bags at 215,
 		-- Brightcloth Cloaks at 240, Gloves then Shoulders without the Cuffs pattern at 250)
 		-- are in those steps' notes.
 		choices = {},
@@ -264,7 +269,7 @@ ns.GUIDES = {
 				uses = { [MAGEWEAVE] = 115 }, makes = { [BOLT_MAGEWEAVE] = 23 },
 				note = "Only the Expert trainers teach this one. Keep the bolts: 144 (720 Mageweave) through 225. Bolts off the AH are fine if they're cheaper than the cloth." },
 			{ lo = 150, hi = 171, crafts = 21, recipe = "Crimson Silk Vest", uses = { [BOLT_SILK] = 84, [RED_DYE] = 42, [FINE_THREAD] = 42 },
-				note = "Expert first, or you stop at 150." },
+				note = "Expert first, or you stop at 150. A bit cheaper if you're passing the vendor: 26 Azure Silk Cloaks instead (78 Bolts of Silk Cloth, 52 Blue Dye, 52 Fine Thread). Pattern (bind on pickup): Jun'ha (Hammerfall, Arathi Highlands) or Norvin Alderman (Dalaran, Alterac Mountains)." },
 			{ lo = 171, hi = 185, crafts = 16, recipe = "Crimson Silk Pantaloons", uses = { [BOLT_SILK] = 64, [RED_DYE] = 32, [SILKEN_THREAD] = 32 } },
 			{ lo = 185, hi = 200, crafts = 22, recipe = "Black Mageweave Leggings", uses = { [BOLT_MAGEWEAVE] = 44, [SILKEN_THREAD] = 66 },
 				note = "Yellow the whole way, so expect a few extra crafts." },
@@ -760,7 +765,7 @@ for _, g in ipairs(ns.PANEL_GUIDES) do table.insert(ns.ALL_GUIDES, g) end
 
 -- Gathered mats no guide uses. They always go to the surplus (AH) alt.
 ns.EXTRA_MATS = {
-	2452, 2453, 3355, 3369, 3818, 3819, 3821, 8836, 8845, 8846,
+	2452, 2453, 3355, 3369, 3818, 3819, 8836, 8845, 8846,
 	13463, 13464, 13465, 13466, 13467, 13468,  -- herbs
 	8169, 8170, 8171,                          -- Thick Hide, Rugged Leather, Rugged Hide
 	7911, 10620, 11370, 7909, 7910, 3864, 1529, 1705,  -- Truesilver/Thorium/Dark Iron Ore, gems
@@ -796,7 +801,7 @@ local NAMES = {
 	[HEAVY_GS] = "Heavy Grinding Stone", [SOLID_GS] = "Solid Grinding Stone", [DENSE_GS] = "Dense Grinding Stone",
 	[RUNECLOTH] = "Runecloth", [BOLT_RUNECLOTH] = "Bolt of Runecloth", [RUNE_THREAD] = "Rune Thread", [BLACK_DYE] = "Black Dye",
 	[2452] = "Swiftthistle", [2453] = "Bruiseweed", [3355] = "Wild Steelbloom", [3358] = "Khadgar's Whisker",
-	[3369] = "Grave Moss", [3818] = "Fadeleaf", [3819] = "Wintersbite", [3821] = "Goldthorn",
+	[3369] = "Grave Moss", [3818] = "Fadeleaf", [3819] = "Wintersbite", [GOLDTHORN] = "Goldthorn",
 	[4625] = "Firebloom", [8845] = "Ghost Mushroom", [8846] = "Gromsblood",
 	[13463] = "Dreamfoil", [13464] = "Golden Sansam", [13465] = "Mountain Silversage",
 	[13466] = "Plaguebloom", [13467] = "Icecap", [13468] = "Black Lotus",

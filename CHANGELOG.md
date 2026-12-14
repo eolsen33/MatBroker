@@ -1,3 +1,15 @@
+# MatBroker 1.5.3: guide sync
+
+Weekly re-sync with the wow-professions.com Forever leveling guides (2026-12-14).
+
+- **Alchemy 235-265** follows the guide's new steps: 5 Elixir of Greater Intellect to 240, 10 Elixir of Greater Agility to 250, and 9 more Greater Agility at 260-265 (was Greater Intellect throughout). Goldthorn is now an Alchemy mat (19), Sungrass goes up to 63, Blindweed and Khadgar's Whisker drop to 5 each.
+- **Alchemy 265-300** is listed as Elixir of Greater Defense, the name the guide says the Superior Defense recipe teaches, and the note carries the Greater Stoneshield Potion alternative from 280.
+- **Leatherworking 265-300** note lists the guide's current cheaper patterns with their totals (Chimeric Vest for Tribal, Tooled Leather Bracers, Blue Suede Bracers, Shoulders, Hat).
+- **Tailoring 150-171** note adds the Azure Silk Cloak alternative.
+- The lower, cash-register Cha-ching sound from 12-09 ships with this version.
+
+---
+
 # MatBroker 1.5.2: guide sync
 
 Weekly re-sync with the wow-professions.com Forever leveling guides (covers 1.5.1 and 1.5.2).
