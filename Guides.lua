@@ -1,7 +1,7 @@
 local _, ns = ...
 
 -- Leveling guides for the crafter alts, from wow-professions.com's Forever
--- guides (synced to the pages' own text every Monday; last sync 2026-12-14;
+-- guides (synced to the pages' own text every Monday; last sync 2026-12-21;
 -- none of them carries a beta/untested note any more). `uses` lists everything a step consumes
 -- in total; only the mats in `mats` are routed between alts, the vendor
 -- items (vials, thread, flux, dye) just show on the guide panel.
@@ -221,21 +221,22 @@ ns.GUIDES = {
 			{ lo = 205, hi = 235, crafts = 36, recipe = "Nightscape Pants", uses = { [THICK_LEATHER] = 504, [SILKEN_THREAD] = 144 },
 				note = "Only the Artisan trainers teach this one, not the Expert trainers. Learn Artisan there too, or you stop at 225. Nightscape Boots work too, but vendor for less." },
 			-- 235-300. Rugged Leather: 974 in all; Runecloth: 490.
-			-- The guide's pick is Blue Suede Shoes (pattern off the AH); its alternative, Wicked
-			-- Leather Gauntlets, takes the same leather with Black Dye for Blue, so it is in the note.
+			-- The guide's pick is Blue Suede Shoes (pattern off the AH). Its alternatives are in the
+			-- note: Tooled Leather Boots (the other AH pattern, a little less leather) and Wicked
+			-- Leather Gauntlets (vendor pattern, same leather with Black Dye for Blue).
 			{ lo = 235, hi = 265, crafts = 36, recipe = "Blue Suede Shoes",
 				uses = { [RUGGED_LEATHER] = 288, [BLUE_DYE] = 36, [RUNE_THREAD] = 36 },
-				note = "Pattern: Blue Suede Shoes is on the AH, buy it if it's under 13g. Can't get it? 36 Wicked Leather Gauntlets instead (same leather, Black Dye for Blue; they vendor for a lot less): pattern from Werg Thickblade (Tirisfal Glades) or Leonard Porter (Western Plaguelands). Dye and Rune Thread: Tailoring/Leatherworking Supply vendor." },
+				note = "Check the AH for Pattern: Blue Suede Shoes and Pattern: Tooled Leather Boots and buy the cheaper one, if it's under 13g. With the boots pattern: 5 Wicked Leather Gauntlets to 240, then 27 Tooled Leather Boots (256 Rugged Leather, 5 Black Dye, 27 Orange Dye, 32 Rune Thread in all). Can't get either? 36 Wicked Leather Gauntlets instead (same leather as the shoes, Black Dye for Blue; they vendor for a lot less). Gauntlets pattern: Werg Thickblade (Tirisfal Glades) or Leonard Porter (Western Plaguelands). Dye and Rune Thread: Tailoring/Leatherworking Supply vendor." },
 			{ lo = 265, hi = 300, crafts = 49, recipe = "Runic Leather Headband",
 				uses = { [RUGGED_LEATHER] = 686, [RUNECLOTH] = 490, [RUNE_THREAD] = 49 },
-				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). Yellow from 285, green from 295, so expect a few extra. Cheaper with one of these patterns off the AH (most saving first): Tribal only, 49 Chimeric Vests 265-300 (490 Rugged Leather, 490 Chimera Leather) if Chimera Leather is under half the price of Rugged; 5 headbands then 36 Tooled Leather Bracers from 270 (430 Rugged Leather, 50 Runecloth, 36 Orange Dye in all); 10 headbands then 27 Blue Suede Bracers from 275 (410 Rugged Leather, 100 Runecloth, 27 Blue Dye); 31 Blue Suede Shoulders 265-290 then 27 headbands (688 Rugged Leather, 270 Runecloth, 62 Blue Dye). 15 headbands then 20 Blue Suede Hats from 280 (530 Rugged Leather, 150 Runecloth, 80 Blue Dye) need a Sewing Machine placed by a 300 leatherworker." },
+				note = "Pattern: Jase Farlane, Light's Hope Chapel (Eastern Plaguelands). Yellow from 285, green from 295, so expect a few extra. Cheaper with one of these patterns off the AH (take the first you can get at a good price): Tribal only, 49 Chimeric Vests 265-300 (490 Rugged Leather, 490 Chimera Leather) if Chimera Leather is cheaper than Rugged; 49 Tooled Leather Crowns 265-300 (686 Rugged Leather, 49 Orange Dye, no Runecloth) if the pattern costs less than 300 Runecloth; 5 headbands then 36 Tooled Leather Bracers from 270 (430 Rugged Leather, 50 Runecloth, 36 Orange Dye in all) if the pattern costs less than 230 Rugged Leather; 10 headbands then 27 Blue Suede Bracers from 275 (410 Rugged Leather, 100 Runecloth, 27 Blue Dye) if it costs less than 280 Rugged Leather. 15 headbands then 20 Blue Suede Hats from 280 (530 Rugged Leather, 150 Runecloth, 80 Blue Dye) need a Sewing Machine placed by a 300 leatherworker." },
 		},
 	},
 	{
 		key = "tailoring", name = "Tailoring", skillLine = 197, top = 300,
 		-- No routes to pick: the guide's alternatives (Azure Silk Cloaks at 150, Runecloth Belts for the bags at 215,
-		-- Brightcloth Cloaks at 240, Gloves then Shoulders without the Cuffs pattern at 250)
-		-- are in those steps' notes.
+		-- Brightcloth Cloaks at 240, Cuffs or Gloves then Shoulders for the Headbands at 250,
+		-- Wizardweave Turbans at 270) are in those steps' notes.
 		choices = {},
 		-- Cloth drops for everyone, so every alt routes it here. Heavy and Rugged
 		-- Leather come from the Skinners (the Leatherworker gets first call: guide order decides).
@@ -277,7 +278,7 @@ ns.GUIDES = {
 				note = "Only the Artisan trainers teach this one, not the Expert trainers. Alliance: Theramore sells no Rune Thread, bring it." },
 			{ lo = 205, hi = 215, crafts = 23, recipe = "Bolt of Runecloth",
 				uses = { [RUNECLOTH] = 115 }, makes = { [BOLT_RUNECLOTH] = 23 },
-				note = "Keep the bolts: 311 (1,555 Runecloth) through 280, so make them all now if you like." },
+				note = "Keep the bolts: 200 (1,000 Runecloth) through 270, so make them all now if you like." },
 			{ lo = 215, hi = 225, crafts = 17, recipe = "Red Mageweave Bag",
 				uses = { [BOLT_MAGEWEAVE] = 85, [RED_DYE] = 34, [HEAVY_SILKEN_THREAD] = 34 },
 				note = "Yellow the whole way. Don't want the bags? 10 Runecloth Belts instead (30 Bolts of Runecloth, 10 Rune Thread)." },
@@ -286,17 +287,20 @@ ns.GUIDES = {
 			{ lo = 240, hi = 250, crafts = 11, recipe = "Runecloth Gloves",
 				uses = { [BOLT_RUNECLOTH] = 44, [RUGGED_LEATHER] = 44, [RUNE_THREAD] = 11 },
 				note = "Pattern: Qia (Everlook bank, Winterspring). With the Brightcloth Cloak pattern, 11 cloaks work too (44 bolts, 22 Gold Bar)." },
-			{ lo = 250, hi = 280, crafts = 39, recipe = "Runecloth Cuffs",
-				uses = { [BOLT_RUNECLOTH] = 195, [IRONWEB_SILK] = 39, [RUNE_THREAD] = 39 },
-				note = { Horde = "Pattern: Pexmit (Mount Hyjal), bind on pickup, or the quest Threading a Solution from Kal'tinzan (Elderwild, Hyjal). Yellow from 265, so expect a few extra crafts. No Cuffs pattern? With the Runecloth Shoulders pattern (AH): 19 Runecloth Gloves to 260 (76 bolts, 76 Rugged Leather), then 21 Shoulders to 280 (147 bolts, 42 Ironweb Spider Silk, 84 Rugged Leather).",
-					Alliance = "Pattern: Pexmit (Mount Hyjal). Bind on pickup, buy it on this alt. Yellow from 265, so expect a few extra crafts. No Cuffs pattern? With the Runecloth Shoulders pattern (AH): 19 Runecloth Gloves to 260 (76 bolts, 76 Rugged Leather), then 21 Shoulders to 280 (147 bolts, 42 Ironweb Spider Silk, 84 Rugged Leather)." } },
-			-- 280-300 depends on the pattern you can get; the guide's first pick is the Shoulders
-			-- (world drop). Wizardweave Turban (rare) also reaches 300: 58 turbans, 348 bolts,
-			-- 232 Dream Dust, 58 Star Ruby. The page's Cenarion Circle recipes for 285-300 need a
+			-- 250-270: one of three in the guide. Its shopping list is for the Runecloth Headband
+			-- (pattern off the AH, usually the cheapest); the Cuffs (if you already have that
+			-- pattern) and Gloves then Shoulders are in the note.
+			{ lo = 250, hi = 270, crafts = 21, recipe = "Runecloth Headband",
+				uses = { [BOLT_RUNECLOTH] = 84, [IRONWEB_SILK] = 42, [RUNE_THREAD] = 21 },
+				note = { Horde = "Pattern: AH, don't pay more than 10g. Already have the Runecloth Cuffs pattern? 21 Cuffs instead (105 bolts, 21 Ironweb Spider Silk). No Headband pattern on the AH? Get the Cuffs pattern: Pexmit (Mount Hyjal, 10g, bind on pickup), or the quest Threading a Solution from Kal'tinzan (Elderwild, Hyjal; level 54). Or, with the Runecloth Shoulders pattern (AH): 19 Runecloth Gloves to 260 (76 bolts, 76 Rugged Leather), then 10 Shoulders to 270 (70 bolts, 20 Ironweb Spider Silk, 40 Rugged Leather); that costs more.",
+					Alliance = "Pattern: AH, don't pay more than 10g. Already have the Runecloth Cuffs pattern? 21 Cuffs instead (105 bolts, 21 Ironweb Spider Silk). No Headband pattern on the AH? Get the Cuffs pattern: Pexmit (Mount Hyjal, 10g). Bind on pickup, buy it on this alt. Or, with the Runecloth Shoulders pattern (AH): 19 Runecloth Gloves to 260 (76 bolts, 76 Rugged Leather), then 10 Shoulders to 270 (70 bolts, 20 Ironweb Spider Silk, 40 Rugged Leather); that costs more." } },
+			-- 270-300 depends on the pattern you can get; the guide's first pick is the Shoulders
+			-- (world drop). Wizardweave Turban (rare) also reaches 300: 68 turbans, 408 bolts,
+			-- 272 Dream Dust, 68 Star Ruby. The page's Cenarion Circle recipes for 285-300 need a
 			-- Loom another tailor placed (a Loom takes Tailoring 300), so they are not listed.
-			{ lo = 280, hi = 300, crafts = 58, recipe = "Runecloth Shoulders",
-				uses = { [BOLT_RUNECLOTH] = 406, [IRONWEB_SILK] = 116, [RUGGED_LEATHER] = 232, [RUNE_THREAD] = 58 },
-				note = "Pattern: world drop, check the AH. 406 more bolts (2,030 Runecloth). No pattern? A Wizardweave Turban pattern (rare, AH) reaches 300 too: 58 turbans, 348 bolts, 232 Dream Dust, 58 Star Ruby." },
+			{ lo = 270, hi = 300, crafts = 68, recipe = "Runecloth Shoulders",
+				uses = { [BOLT_RUNECLOTH] = 476, [IRONWEB_SILK] = 136, [RUGGED_LEATHER] = 272, [RUNE_THREAD] = 68 },
+				note = "Pattern: world drop, check the AH. 476 more bolts (2,380 Runecloth). Green at the end, so you might need even more. No pattern? A Wizardweave Turban pattern (rare, AH) reaches 300 too: 68 turbans, 408 bolts, 272 Dream Dust, 68 Star Ruby." },
 		},
 	},
 	{

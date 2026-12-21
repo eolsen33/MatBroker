@@ -1,3 +1,15 @@
+# MatBroker 1.5.4: guide sync
+
+Weekly re-sync with the wow-professions.com Forever leveling guides (2026-12-21).
+
+- **Tailoring 250-270** is now 21 Runecloth Headbands (pattern off the AH), the guide's new pick; it was 39 Runecloth Cuffs to 280. The Cuffs (21, if you already have that pattern) and Gloves then Shoulders are in the note.
+- **Tailoring 270-300** is 68 Runecloth Shoulders (was 58 from 280), and the Wizardweave Turban alternative is 68 turbans too.
+- Tailoring totals now: Runecloth 3,380 (1,000 to 270), Ironweb Spider Silk 178, Rugged Leather 316.
+- **Leatherworking 235-265** note adds the Tooled Leather Boots pattern as the other AH option next to Blue Suede Shoes.
+- **Leatherworking 265-300** note follows the guide's current pattern list: Tooled Leather Crown is in, Blue Suede Shoulders is out, and each pattern carries the guide's "worth it if it costs less than" rule.
+
+---
+
 # MatBroker 1.5.3: guide sync
 
 Weekly re-sync with the wow-professions.com Forever leveling guides (2026-12-14).
